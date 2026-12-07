@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Заготовки в морозилку — список покупок</title>
+    <style>
+      :root {
+        --bg: #fbf7f4;
+        --card: #fffdfb;
+        --ink: #3d3733;
+        --muted: #8d827a;
+        --accent: #8a5b63;
+        --green: #8fa88f;
+        --line: #f0e2dd;
+        --shadow: 0 10px 30px rgba(120, 90, 90, 0.08);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .hero {
+        padding: 44px 0 18px;
+        background: linear-gradient(180deg, #f9e8e4, rgba(249, 232, 228, 0));
+      }
+      .kicker {
+        margin: 0;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 44px);
+        margin: 8px 0 10px;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+      .lead {
+        color: var(--muted);
+        max-width: 640px;
+        margin: 0;
+      }
+      .panel {
+        margin: 26px 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 0;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 4px 0 0;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+      .group {
+        margin-top: 24px;
+      }
+      .group-title {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        margin: 0 0 10px;
+        font-weight: 700;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .card.active {
+        border-color: #d9b3b7;
+        box-shadow: 0 0 0 3px rgba(176, 125, 132, 0.14);
+      }
+      .card-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .card-title {
+        flex: 1;
+        min-width: 0;
+      }
+      .card-sticker {
+        width: 78px;
+        height: 78px;
+        flex: 0 0 auto;
+        border-radius: 24px;
+        display: grid;
+        place-items: center;
+        border: 3px solid #fff;
+        box-shadow: 0 8px 18px rgba(150, 105, 105, 0.18);
+        font-size: 40px;
+        line-height: 1;
+        transform: rotate(4deg);
+        user-select: none;
+      }
+      .card-sticker svg {
+        width: 50px;
+        height: 50px;
+        display: block;
+      }
+      .card[data-group="tvorog"] .card-sticker {
+        background: linear-gradient(145deg, #fbe3e6, #f4cfd6);
+      }
+      .card[data-group="bliny"] .card-sticker {
+        background: linear-gradient(145deg, #fbedd6, #f1d7ae);
+      }
+      .card[data-group="myaso"] .card-sticker {
+        background: linear-gradient(145deg, #f7dfda, #eec6c0);
+      }
+      .card[data-group="ryba"] .card-sticker {
+        background: linear-gradient(145deg, #e1eef1, #c8dde2);
+      }
+      .card[data-group="ovoshchi"] .card-sticker {
+        background: linear-gradient(145deg, #e8f1e0, #d2e4c4);
+      }
+      .tag {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .card[data-group="tvorog"] .tag {
+        color: #9f6675;
+      }
+      .card[data-group="bliny"] .tag {
+        color: #96703f;
+      }
+      .card[data-group="myaso"] .tag {
+        color: #96645f;
+      }
+      .card[data-group="ryba"] .tag {
+        color: #537b88;
+      }
+      .card[data-group="ovoshchi"] .tag {
+        color: #5f7a4f;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 4px 0 0;
+        line-height: 1.25;
+      }
+      .preview-label {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0 0 6px;
+      }
+      .ing {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 13px;
+      }
+      .ing li {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--muted);
+      }
+      .ing li span:last-child {
+        color: var(--ink);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .ing .note {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: auto;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: none;
+      }
+      .add {
+        background: #e7c9ce;
+        color: #4a3035;
+        border-radius: 10px;
+        padding: 9px 14px;
+        font-weight: 600;
+        width: 100%;
+      }
+      .add:hover {
+        background: #dfbcc2;
+      }
+      .step {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #f6e7e3;
+        color: var(--ink);
+        font-size: 18px;
+        line-height: 1;
+      }
+      .step:hover {
+        background: #eed6d1;
+      }
+      .count {
+        min-width: 28px;
+        text-align: center;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .portions {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .ghost {
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 7px 12px;
+        font-size: 13px;
+        color: var(--ink);
+      }
+      .ghost:hover {
+        background: #f9efec;
+      }
+      .shop-list {
+        list-style: none;
+        padding: 0;
+        margin: 16px 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .shop-item {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 12px;
+        align-items: center;
+        border-bottom: 1px dashed var(--line);
+        padding-bottom: 10px;
+      }
+      .shop-item:last-child {
+        border-bottom: none;
+      }
+      .shop-item label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+      }
+      .pname {
+        font-weight: 600;
+      }
+      .pamount {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .src {
+        grid-column: 1/-1;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .bought .pname {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      .bought .pamount {
+        color: var(--muted);
+      }
+      .empty {
+        color: var(--muted);
+        font-size: 14px;
+        padding: 14px 0;
+      }
+      .footnote {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 16px 0 0;
+        max-width: 760px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: var(--ink);
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 10px;
+        opacity: 0;
+        transition: 0.25s;
+        pointer-events: none;
+        font-size: 14px;
+        z-index: 10;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      @media (max-width: 560px) {
+        .panel {
+          padding: 16px;
+        }
+        .hero {
+          padding: 28px 0 10px;
+        }
+      }
+      @media print {
+        .hero,
+        .controls,
+        .actions,
+        .toast {
+          display: none;
+        }
+        .panel {
+          box-shadow: none;
+          border: none;
+        }
+        .card {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="panel">
+        <div id="components"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Список покупок</h2>
+            <p class="hint" id="shop-hint"></p>
+          </div>
+          <div class="actions">
+            <button id="copy" class="ghost" type="button">Скопировать</button>
+            <button id="clear" class="ghost" type="button">Очистить</button>
+          </div>
+        </div>
+        <div id="shopping"></div>
+        <p class="footnote">
+          Суммы складываются по продукту. Мука в стаканах переведена в граммы
+          приблизительно: 1 стакан ≈ 130 г, 1 ст. л. ≈ 10 г — такие значения
+          помечены «≈». Соль и сгущёнка без точного количества идут как «по
+          вкусу», позиции без веса — как «вес не указан».
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const GROUPS = [
+        { id: "tvorog", title: "Творожные" },
+        { id: "bliny", title: "Блины и вареники" },
+        { id: "myaso", title: "Мясные заготовки" },
+        { id: "ryba", title: "Рыба" },
+        { id: "ovoshchi", title: "Овощные заготовки" },
+      ];
+
+      const COMPONENTS = [
+        {
+          id: "syrniki",
+          group: "tvorog",
+          title: "Сырники",
+          tag: "Завтрак",
+          ingredients: [
+            { product: "Творог", min: 500, max: 500, unit: "г" },
+            { product: "Яйца", min: 1, max: 1, unit: "шт" },
+            {
+              product: "Мука",
+              min: 30,
+              max: 40,
+              unit: "г",
+              approx: true,
+              note: "3–4 ст. л.",
+            },
+            { product: "Сахар", min: 2, max: 3, unit: "ст. л." },
+            {
+              product: "Соль",
+              min: null,
+              max: null,
+              unit: "",
+              label: "по вкусу",
+              note: "щепотка",
+            },
+          ],
+        },
+        {
+          id: "syrki",
+          group: "tvorog",
+          title: "Сырки со сгущёнкой",
+          tag: "Перекус",
+          ingredients: [
+            { product: "Творог", min: 500, max: 500, unit: "г" },
+            { product: "Сахар", min: 2, max: 3, unit: "ст. л." },
+            { product: "Сметана", min: 2, max: 2, unit: "ст. л." },
+            {
+              product: "Варёная сгущёнка",
+              min: null,
+              max: null,
+              unit: "",
+              label: "по вкусу",
+            },
+          ],
+        },
+        {
+          id: "bliny-dough",
+          group: "bliny",
+          title: "Тесто для блинов",
+          tag: "Блины · тесто",
+          ingredients: [
+            { product: "Молоко", min: 500, max: 500, unit: "мл" },
+            { product: "Яйца", min: 3, max: 3, unit: "шт" },
+            { product: "Мука", min: 200, max: 200, unit: "г" },
+            { product: "Масло", min: 2, max: 2, unit: "ст. л." },
+            { product: "Сахар", min: 2, max: 2, unit: "ст. л." },
+            {
+              product: "Соль",
+              min: null,
+              max: null,
+              unit: "",
+              label: "по вкусу",
+              note: "немного",
+            },
+          ],
+        },
+        {
+          id: "bliny-tvorog",
+          group: "bliny",
+          title: "Начинка для блинов: творог",
+          tag: "Блины · начинка",
+          ingredients: [{ product: "Творог", min: 500, max: 500, unit: "г" }],
+        },
+        {
+          id: "bliny-farsh",
+          group: "bliny",
+          title: "Начинка для блинов: мясо",
+          tag: "Блины · начинка",
+          ingredients: [{ product: "Фарш", min: 500, max: 500, unit: "г" }],
+        },
+        {
+          id: "vareniki-dough",
+          group: "bliny",
+          title: "Тесто для вареников",
+          tag: "Вареники · тесто",
+          ingredients: [
+            {
+              product: "Мука",
+              min: 390,
+              max: 520,
+              unit: "г",
+              approx: true,
+              note: "3–4 стакана",
+            },
+            {
+              product: "Вода",
+              min: 250,
+              max: 250,
+              unit: "мл",
+              note: "1 стакан",
+            },
+            { product: "Растительное масло", min: 2, max: 2, unit: "ст. л." },
+            { product: "Соль", min: 1, max: 1, unit: "ч. л." },
+            { product: "Яйца", min: 1, max: 1, unit: "шт", note: "по желанию" },
+          ],
+        },
+        {
+          id: "vareniki-tvorog",
+          group: "bliny",
+          title: "Начинка для вареников: творог",
+          tag: "Вареники · начинка",
+          ingredients: [{ product: "Творог", min: 500, max: 500, unit: "г" }],
+        },
+        {
+          id: "pelmeni",
+          group: "myaso",
+          title: "Пельмени",
+          tag: "Мясо · заготовка",
+          ingredients: [
+            { product: "Мясо", min: 500, max: 500, unit: "г", note: "на фарш" },
+          ],
+        },
+        {
+          id: "farsh",
+          group: "myaso",
+          title: "Фарш",
+          tag: "Мясо · заготовка",
+          ingredients: [
+            { product: "Мясо", min: 600, max: 600, unit: "г", note: "на фарш" },
+          ],
+        },
+        {
+          id: "myaso",
+          group: "myaso",
+          title: "Мясо",
+          tag: "Мясо · заготовка",
+          ingredients: [{ product: "Мясо", min: 600, max: 600, unit: "г" }],
+        },
+        {
+          id: "sup",
+          group: "myaso",
+          title: "Суп",
+          tag: "Мясо · заготовка",
+          ingredients: [{ product: "Мясо", min: 400, max: 400, unit: "г" }],
+        },
+        {
+          id: "farsh-kapusta",
+          group: "myaso",
+          title: "Фарш с капустой и рисом",
+          tag: "Мясо · заготовка",
+          ingredients: [
+            { product: "Мясо", min: 400, max: 400, unit: "г", note: "на фарш" },
+            {
+              product: "Капуста",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+            {
+              product: "Рис",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+          ],
+        },
+        {
+          id: "farsh-vegies",
+          group: "myaso",
+          title: "Фарш с картошкой и морковкой",
+          tag: "Мясо · заготовка",
+          ingredients: [
+            { product: "Мясо", min: 400, max: 400, unit: "г", note: "на фарш" },
+            {
+              product: "Картошка",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+            {
+              product: "Морковка",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+          ],
+        },
+        {
+          id: "golubtsy",
+          group: "myaso",
+          title: "Голубцы с куриным фаршем",
+          tag: "Мясо · заготовка",
+          ingredients: [
+            { product: "Грудка", min: 1000, max: 1000, unit: "г", note: "на фарш" },
+            {
+              product: "Капуста",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+            {
+              product: "Рис",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+          ],
+        },
+        {
+          id: "rebra",
+          group: "myaso",
+          title: "Рёбра",
+          tag: "Мясо · заготовка",
+          ingredients: [
+            {
+              product: "Рёбра",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+          ],
+        },
+        {
+          id: "golen",
+          group: "myaso",
+          title: "Голень",
+          tag: "Мясо · заготовка",
+          ingredients: [
+            {
+              product: "Голень",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+          ],
+        },
+        {
+          id: "nozhki",
+          group: "myaso",
+          title: "Ножки",
+          tag: "Мясо · заготовка",
+          ingredients: [
+            {
+              product: "Ножки",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+          ],
+        },
+        {
+          id: "pechen",
+          group: "myaso",
+          title: "Печень",
+          tag: "Мясо · заготовка",
+          ingredients: [
+            {
+              product: "Печень",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+          ],
+        },
+        {
+          id: "grudka",
+          group: "myaso",
+          title: "Грудка",
+          tag: "Мясо · заготовка",
+          ingredients: [
+            {
+              product: "Грудка",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+          ],
+        },
+        {
+          id: "mintay",
+          group: "ryba",
+          title: "Минтай",
+          tag: "Рыба · заготовка",
+          ingredients: [
+            {
+              product: "Минтай",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+          ],
+        },
+        {
+          id: "zhazhka-morkov",
+          group: "ovoshchi",
+          title: "Зажарка из моркови",
+          tag: "Овощи · заготовка",
+          ingredients: [
+            {
+              product: "Морковь",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+          ],
+        },
+        {
+          id: "zhazhka-borshch",
+          group: "ovoshchi",
+          title: "Зажарка на борщ со свёклой",
+          tag: "Овощи · заготовка",
+          ingredients: [
+            {
+              product: "Морковь",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+            {
+              product: "Свёкла",
+              min: null,
+              max: null,
+              unit: "",
+              label: "вес не указан",
+            },
+          ],
+        },
+      ];
+
+      const STORAGE_KEY = "cook-freezer-v1";
+      const state = {};
+      const bought = new Set();
+      COMPONENTS.forEach((c) => {
+        state[c.id] = 0;
+      });
+
+      const $ = (sel) => document.querySelector(sel);
+
+      function plural(n, one, few, many) {
+        const a = Math.abs(n) % 100;
+        const b = a % 10;
+        if (a > 10 && a < 20) return many;
+        if (b > 1 && b < 5) return few;
+        if (b === 1) return one;
+        return many;
+      }
+
+      function fmt(n) {
+        const r = Math.round(n * 100) / 100;
+        return String(r).replace(".", ",");
+      }
+
+      function formatQty(min, max, unit, approx, label) {
+        if (min === null || max === null) return label || "по вкусу";
+        let a = min,
+          b = max,
+          u = unit;
+        if (unit === "г" && b >= 1000) {
+          a /= 1000;
+          b /= 1000;
+          u = "кг";
+        }
+        if (unit === "мл" && b >= 1000) {
+          a /= 1000;
+          b /= 1000;
+          u = "л";
+        }
+        const value = a === b ? fmt(a) : fmt(a) + "–" + fmt(b);
+        return (approx ? "≈ " : "") + value + (u ? " " + u : "");
+      }
+
+      function scaledQty(ing, q) {
+        const min = ing.min === null ? null : ing.min * q;
+        const max = ing.max === null ? null : ing.max * q;
+        return formatQty(min, max, ing.unit, ing.approx, ing.label);
+      }
+
+      const STICKERS = {
+        syrniki: "🥞",
+        "bliny-dough": "🥣",
+        "bliny-farsh": "🥩",
+        "vareniki-dough": "🫓",
+        pelmeni: "🥟",
+        farsh: "🥩",
+        myaso: "🍖",
+        sup: "🍲",
+        "farsh-kapusta": "🥬",
+        "farsh-vegies": "🥔",
+        rebra: "🍖",
+        golen: "🍗",
+        nozhki: "🍗",
+        pechen: "🍗",
+        grudka: "🍗",
+        mintay: "🐟",
+        "zhazhka-morkov": "🥕",
+      };
+
+      const CURD_BOWL_SVG = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M10 28h44c0 14-10 24-22 24S10 42 10 28z" fill="#e3bfc4"/>
+  <ellipse cx="32" cy="28" rx="22" ry="6" fill="#fffdf8"/>
+  <ellipse cx="32" cy="28" rx="22" ry="6" fill="none" stroke="#d8b0b6" stroke-width="2"/>
+  <circle cx="23" cy="28" r="1.4" fill="#e8d8cb"/>
+  <circle cx="30" cy="26" r="1.4" fill="#e8d8cb"/>
+  <circle cx="37" cy="29" r="1.4" fill="#e8d8cb"/>
+  <circle cx="27" cy="31" r="1.4" fill="#e8d8cb"/>
+  <circle cx="40" cy="26" r="1.4" fill="#e8d8cb"/>
+</svg>`;
+
+      const SVG_STICKERS = {
+        syrki: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="rotate(-10 32 32)">
+    <rect x="8" y="22" width="46" height="20" rx="9" fill="#7c4b3a"/>
+    <rect x="8" y="22" width="46" height="8" rx="9" fill="#96614a"/>
+    <ellipse cx="54" cy="32" rx="5" ry="10" fill="#fff6ec"/>
+    <ellipse cx="54" cy="32" rx="5" ry="10" fill="none" stroke="#7c4b3a" stroke-width="2"/>
+    <circle cx="52" cy="29" r="1.2" fill="#e7d6c6"/>
+    <circle cx="55" cy="33" r="1.2" fill="#e7d6c6"/>
+    <circle cx="52" cy="36" r="1.2" fill="#e7d6c6"/>
+  </g>
+</svg>`,
+        "bliny-tvorog": CURD_BOWL_SVG,
+        "vareniki-tvorog": CURD_BOWL_SVG,
+        "zhazhka-borshch": `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M32 22C24 22 14 28 12 38C10 48 18 56 32 56C46 56 54 48 52 38C50 28 40 22 32 22Z" fill="#8e4a6b"/>
+  <path d="M32 22C30 12 34 6 42 4C44 12 38 20 32 22Z" fill="#7f9c6e"/>
+  <path d="M32 22C34 12 30 6 22 4C20 12 26 20 32 22Z" fill="#6f8a5f"/>
+  <path d="M32 22C32 14 32 8 32 4" stroke="#5f7a4f" stroke-width="2" fill="none"/>
+  <path d="M32 56C32 58 32 60 32 62" stroke="#6b3550" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="22" cy="40" rx="2" ry="4" fill="#a9678a" opacity=".55"/>
+  <ellipse cx="42" cy="36" rx="1.6" ry="3" fill="#a9678a" opacity=".45"/>
+</svg>`,
+        golubtsy: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect x="8" y="30" width="44" height="16" rx="8" fill="#7f9c6e"/>
+  <ellipse cx="8" cy="38" rx="4" ry="8" fill="#f3e3c8"/>
+  <ellipse cx="8" cy="38" rx="4" ry="8" fill="none" stroke="#6f8a5f" stroke-width="1.5"/>
+  <path d="M14 30q6-4 12 0" stroke="#6f8a5f" stroke-width="1.5" fill="none"/>
+  <path d="M28 30q6-4 12 0" stroke="#6f8a5f" stroke-width="1.5" fill="none"/>
+  <rect x="16" y="18" width="40" height="14" rx="7" fill="#8fae7c"/>
+  <ellipse cx="16" cy="25" rx="3.5" ry="7" fill="#f3e3c8"/>
+  <ellipse cx="16" cy="25" rx="3.5" ry="7" fill="none" stroke="#6f8a5f" stroke-width="1.5"/>
+  <path d="M24 18q5-3 10 0" stroke="#6f8a5f" stroke-width="1.5" fill="none"/>
+</svg>`,
+      };
+
+      function stickerHTML(id) {
+        return SVG_STICKERS[id] || STICKERS[id] || "🍽️";
+      }
+
+      function cardHTML(c) {
+        const q = state[c.id] || 0;
+        const displayQty = q > 0 ? q : 1;
+        const label =
+          q > 0
+            ? "на " + q + " " + plural(q, "порцию", "порции", "порций")
+            : "на 1 порцию";
+        const rows = c.ingredients
+          .map((ing) => {
+            const note = ing.note
+              ? ' <span class="note">(' + ing.note + ")</span>"
+              : "";
+            return (
+              "<li><span>" +
+              ing.product +
+              "</span><span>" +
+              scaledQty(ing, displayQty) +
+              note +
+              "</span></li>"
+            );
+          })
+          .join("");
+        const controls =
+          q > 0
+            ? '<button class="step" data-act="dec" data-id="' +
+              c.id +
+              '" aria-label="меньше" type="button">−</button>' +
+              '<span class="count">' +
+              q +
+              "</span>" +
+              '<button class="step" data-act="inc" data-id="' +
+              c.id +
+              '" aria-label="больше" type="button">+</button>' +
+              '<span class="portions">' +
+              plural(q, "порция", "порции", "порций") +
+              "</span>"
+            : '<button class="add" data-act="add" data-id="' +
+              c.id +
+              '" type="button">Добавить</button>';
+        return (
+          '<article class="card' +
+          (q > 0 ? " active" : "") +
+          '" data-id="' +
+          c.id +
+          '" data-group="' +
+          c.group +
+          '">' +
+          '<div class="card-head">' +
+          '<div class="card-title"><span class="tag">' +
+          c.tag +
+          "</span><h3>" +
+          c.title +
+          "</h3></div>" +
+          '<span class="card-sticker" aria-hidden="true">' +
+          stickerHTML(c.id) +
+          "</span>" +
+          "</div>" +
+          '<div><p class="preview-label">' +
+          label +
+          '</p><ul class="ing">' +
+          rows +
+          "</ul></div>" +
+          '<div class="controls">' +
+          controls +
+          "</div>" +
+          "</article>"
+        );
+      }
+
+      function renderComponents() {
+        $("#components").innerHTML = GROUPS.map((g) => {
+          const items = COMPONENTS.filter((c) => c.group === g.id);
+          if (!items.length) return "";
+          return (
+            '<div class="group"><h3 class="group-title">' +
+            g.title +
+            "</h3>" +
+            '<div class="grid">' +
+            items.map(cardHTML).join("") +
+            "</div></div>"
+          );
+        }).join("");
+      }
+
+      function aggregate() {
+        const map = new Map();
+        COMPONENTS.forEach((c) => {
+          const q = state[c.id] || 0;
+          if (!q) return;
+          c.ingredients.forEach((ing) => {
+            let a = map.get(ing.product);
+            if (!a) {
+              a = {
+                name: ing.product,
+                min: 0,
+                max: 0,
+                unit: ing.unit || "",
+                approx: false,
+                hasNum: false,
+                label: "по вкусу",
+                sources: [],
+                unmeasured: [],
+              };
+              map.set(ing.product, a);
+            }
+            if (ing.min === null) {
+              a.unmeasured.push(c.title);
+              a.label = ing.label || "по вкусу";
+            } else {
+              a.min += ing.min * q;
+              a.max += ing.max * q;
+              a.hasNum = true;
+              a.unit = ing.unit;
+              a.approx = a.approx || !!ing.approx;
+              a.sources.push(c.title + " ×" + q);
+            }
+          });
+        });
+        return Array.from(map.values());
+      }
+
+      function renderShopping() {
+        const items = aggregate();
+        const host = $("#shopping");
+        const hint = $("#shop-hint");
+        if (!items.length) {
+          host.innerHTML =
+            '<p class="empty">Пока ничего не выбрано — добавь блюда выше, и список соберётся сам.</p>';
+          hint.textContent = "";
+          return;
+        }
+        hint.textContent =
+          "Позиций: " +
+          items.length +
+          ". Отмечай купленное — список сохранится в браузере.";
+        host.innerHTML =
+          '<ul class="shop-list">' +
+          items
+            .map((it) => {
+              let amount = it.hasNum
+                ? formatQty(it.min, it.max, it.unit, it.approx)
+                : it.label || "по вкусу";
+              if (it.hasNum && it.unmeasured.length)
+                amount += " + " + (it.label || "по вкусу");
+              const parts = [];
+              if (it.sources.length) parts.push(it.sources.join(" · "));
+              const extra = it.unmeasured.filter((t) => t !== it.name);
+              if (extra.length) {
+                parts.push(
+                  it.label === "вес не указан"
+                    ? extra.join(" · ")
+                    : "по вкусу: " + extra.join(" · "),
+                );
+              }
+              const isBought = bought.has(it.name);
+              return (
+                '<li class="shop-item' +
+                (isBought ? " bought" : "") +
+                '">' +
+                '<label><input type="checkbox" data-buy="' +
+                it.name +
+                '"' +
+                (isBought ? " checked" : "") +
+                '><span class="pname">' +
+                it.name +
+                "</span></label>" +
+                '<span class="pamount">' +
+                amount +
+                "</span>" +
+                '<div class="src">' +
+                parts.join(" · ") +
+                "</div>" +
+                "</li>"
+              );
+            })
+            .join("") +
+          "</ul>";
+      }
+
+      function render() {
+        renderComponents();
+        renderShopping();
+        save();
+      }
+
+      function buildText() {
+        const items = aggregate();
+        if (!items.length) return "Список покупок пуст.";
+        return items
+          .map((it) => {
+            let amount = it.hasNum
+              ? formatQty(it.min, it.max, it.unit, it.approx)
+              : it.label || "по вкусу";
+            if (it.hasNum && it.unmeasured.length)
+              amount += " + " + (it.label || "по вкусу");
+            return "— " + it.name + ": " + amount;
+          })
+          .join("\n");
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({ state: state, bought: Array.from(bought) }),
+          );
+        } catch (e) {}
+      }
+
+      function load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (data.state) {
+            Object.keys(state).forEach((id) => {
+              if (typeof data.state[id] === "number")
+                state[id] = data.state[id];
+            });
+          }
+          if (Array.isArray(data.bought))
+            data.bought.forEach((n) => bought.add(n));
+        } catch (e) {}
+      }
+
+      let toastTimer;
+      function toast(message) {
+        let el = document.querySelector(".toast");
+        if (!el) {
+          el = document.createElement("div");
+          el.className = "toast";
+          document.body.appendChild(el);
+        }
+        el.textContent = message;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+      }
+
+      async function copyList() {
+        const text = buildText();
+        try {
+          await navigator.clipboard.writeText(text);
+          toast("Список скопирован");
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            toast("Список скопирован");
+          } catch (_) {
+            toast("Не удалось скопировать");
+          }
+          ta.remove();
+        }
+      }
+
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-act]");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        if (!(id in state)) return;
+        const act = btn.dataset.act;
+        if (act === "add") state[id] = 1;
+        if (act === "inc") state[id] = Math.min(12, state[id] + 1);
+        if (act === "dec") state[id] = Math.max(0, state[id] - 1);
+        render();
+      });
+
+      document.addEventListener("change", (e) => {
+        if (e.target.matches("[data-buy]")) {
+          const name = e.target.dataset.buy;
+          if (e.target.checked) bought.add(name);
+          else bought.delete(name);
+          renderShopping();
+          save();
+        }
+      });
+
+      $("#copy").addEventListener("click", copyList);
+      $("#clear").addEventListener("click", () => {
+        COMPONENTS.forEach((c) => {
+          state[c.id] = 0;
+        });
+        bought.clear();
+        render();
+        toast("Список очищен");
+      });
+
+      load();
+      renderComponents();
+      renderShopping();
+    </script>
+  </body>
+</html>
