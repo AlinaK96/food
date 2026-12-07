@@ -1,0 +1,1071 @@
+const GROUPS = [
+  { id: "tvorog", title: "Творожные" },
+  { id: "bliny", title: "Блины и вареники" },
+  { id: "myaso", title: "Мясные заготовки" },
+  { id: "ryba", title: "Рыба" },
+  { id: "ovoshchi", title: "Овощные заготовки" },
+];
+
+const COMPONENTS = [
+  {
+    id: "syrniki",
+    group: "tvorog",
+    title: "Сырники",
+    tag: "Завтрак",
+    ingredients: [
+      { product: "Творог", min: 500, max: 500, unit: "г" },
+      { product: "Яйца", min: 1, max: 1, unit: "шт" },
+      {
+        product: "Мука",
+        min: 30,
+        max: 40,
+        unit: "г",
+        approx: true,
+        note: "3–4 ст. л.",
+      },
+      { product: "Сахар", min: 2, max: 3, unit: "ст. л." },
+      {
+        product: "Соль",
+        min: null,
+        max: null,
+        unit: "",
+        label: "по вкусу",
+        note: "щепотка",
+      },
+    ],
+  },
+  {
+    id: "syrki",
+    group: "tvorog",
+    title: "Сырки со сгущёнкой",
+    tag: "Перекус",
+    ingredients: [
+      { product: "Творог", min: 500, max: 500, unit: "г" },
+      { product: "Сахар", min: 2, max: 3, unit: "ст. л." },
+      { product: "Сметана", min: 2, max: 2, unit: "ст. л." },
+      {
+        product: "Варёная сгущёнка",
+        min: null,
+        max: null,
+        unit: "",
+        label: "по вкусу",
+      },
+    ],
+  },
+  {
+    id: "bliny-dough",
+    group: "bliny",
+    title: "Тесто для блинов",
+    tag: "Блины · тесто",
+    ingredients: [
+      { product: "Молоко", min: 500, max: 500, unit: "мл" },
+      { product: "Яйца", min: 3, max: 3, unit: "шт" },
+      { product: "Мука", min: 200, max: 200, unit: "г" },
+      { product: "Масло", min: 2, max: 2, unit: "ст. л." },
+      { product: "Сахар", min: 2, max: 2, unit: "ст. л." },
+      {
+        product: "Соль",
+        min: null,
+        max: null,
+        unit: "",
+        label: "по вкусу",
+        note: "немного",
+      },
+    ],
+  },
+  {
+    id: "bliny-tvorog",
+    group: "bliny",
+    title: "Начинка для блинов: творог",
+    tag: "Блины · начинка",
+    ingredients: [{ product: "Творог", min: 500, max: 500, unit: "г" }],
+  },
+  {
+    id: "bliny-farsh",
+    group: "bliny",
+    title: "Начинка для блинов: мясо",
+    tag: "Блины · начинка",
+    ingredients: [{ product: "Фарш", min: 500, max: 500, unit: "г" }],
+  },
+  {
+    id: "vareniki-dough",
+    group: "bliny",
+    title: "Тесто для вареников",
+    tag: "Вареники · тесто",
+    ingredients: [
+      {
+        product: "Мука",
+        min: 390,
+        max: 520,
+        unit: "г",
+        approx: true,
+        note: "3–4 стакана",
+      },
+      {
+        product: "Вода",
+        min: 250,
+        max: 250,
+        unit: "мл",
+        note: "1 стакан",
+      },
+      { product: "Растительное масло", min: 2, max: 2, unit: "ст. л." },
+      { product: "Соль", min: 1, max: 1, unit: "ч. л." },
+      { product: "Яйца", min: 1, max: 1, unit: "шт", note: "по желанию" },
+    ],
+  },
+  {
+    id: "vareniki-tvorog",
+    group: "bliny",
+    title: "Начинка для вареников: творог",
+    tag: "Вареники · начинка",
+    ingredients: [{ product: "Творог", min: 500, max: 500, unit: "г" }],
+  },
+  {
+    id: "pelmeni",
+    group: "myaso",
+    title: "Пельмени",
+    tag: "Мясо · заготовка",
+    ingredients: [
+      { product: "Мясо", min: 500, max: 500, unit: "г", note: "на фарш" },
+    ],
+  },
+  {
+    id: "farsh",
+    group: "myaso",
+    title: "Фарш",
+    tag: "Мясо · заготовка",
+    ingredients: [
+      { product: "Мясо", min: 600, max: 600, unit: "г", note: "на фарш" },
+    ],
+  },
+  {
+    id: "myaso",
+    group: "myaso",
+    title: "Мясо",
+    tag: "Мясо · заготовка",
+    ingredients: [{ product: "Мясо", min: 600, max: 600, unit: "г" }],
+  },
+  {
+    id: "sup",
+    group: "myaso",
+    title: "Суп",
+    tag: "Мясо · заготовка",
+    ingredients: [{ product: "Мясо", min: 400, max: 400, unit: "г" }],
+  },
+  {
+    id: "farsh-kapusta",
+    group: "myaso",
+    title: "Фарш с капустой и рисом",
+    tag: "Мясо · заготовка",
+    ingredients: [
+      { product: "Мясо", min: 400, max: 400, unit: "г", note: "на фарш" },
+      {
+        product: "Капуста",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+      {
+        product: "Рис",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+    ],
+  },
+  {
+    id: "farsh-vegies",
+    group: "myaso",
+    title: "Фарш с картошкой и морковкой",
+    tag: "Мясо · заготовка",
+    ingredients: [
+      { product: "Мясо", min: 400, max: 400, unit: "г", note: "на фарш" },
+      {
+        product: "Картошка",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+      {
+        product: "Морковка",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+    ],
+  },
+  {
+    id: "golubtsy",
+    group: "myaso",
+    title: "Голубцы с куриным фаршем",
+    tag: "Мясо · заготовка",
+    ingredients: [
+      {
+        product: "Грудка",
+        min: 1000,
+        max: 1000,
+        unit: "г",
+        note: "на фарш",
+      },
+      {
+        product: "Капуста",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+      {
+        product: "Рис",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+    ],
+  },
+  {
+    id: "farsh-perets",
+    group: "myaso",
+    title: "Фаршированные перцы",
+    tag: "Мясо · заготовка",
+    ingredients: [
+      { product: "Болгарский перец", min: 5, max: 5, unit: "шт" },
+      { product: "Фарш", min: 600, max: 600, unit: "г" },
+    ],
+  },
+  {
+    id: "rebra",
+    group: "myaso",
+    title: "Рёбра",
+    tag: "Мясо · заготовка",
+    ingredients: [
+      {
+        product: "Рёбра",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+    ],
+  },
+  {
+    id: "golen",
+    group: "myaso",
+    title: "Голень",
+    tag: "Мясо · заготовка",
+    ingredients: [
+      {
+        product: "Голень",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+    ],
+  },
+  {
+    id: "nozhki",
+    group: "myaso",
+    title: "Ножки",
+    tag: "Мясо · заготовка",
+    ingredients: [
+      {
+        product: "Ножки",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+    ],
+  },
+  {
+    id: "pechen",
+    group: "myaso",
+    title: "Печень",
+    tag: "Мясо · заготовка",
+    ingredients: [
+      {
+        product: "Печень",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+    ],
+  },
+  {
+    id: "grudka",
+    group: "myaso",
+    title: "Грудка",
+    tag: "Мясо · заготовка",
+    ingredients: [
+      {
+        product: "Грудка",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+    ],
+  },
+  {
+    id: "mintay",
+    group: "ryba",
+    title: "Минтай",
+    tag: "Рыба · заготовка",
+    ingredients: [
+      {
+        product: "Минтай",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+    ],
+  },
+  {
+    id: "zhazhka-morkov",
+    group: "ovoshchi",
+    title: "Зажарка из моркови",
+    tag: "Овощи · заготовка",
+    ingredients: [
+      {
+        product: "Морковь",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+    ],
+  },
+  {
+    id: "zhazhka-borshch",
+    group: "ovoshchi",
+    title: "Зажарка на борщ со свёклой",
+    tag: "Овощи · заготовка",
+    ingredients: [
+      {
+        product: "Морковь",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+      {
+        product: "Свёкла",
+        min: null,
+        max: null,
+        unit: "",
+        label: "вес не указан",
+      },
+    ],
+  },
+];
+
+const STORAGE_KEY = "cook-freezer-v1";
+const state = {};
+const bought = new Set();
+COMPONENTS.forEach((c) => {
+  state[c.id] = 0;
+});
+
+const $ = (sel) => document.querySelector(sel);
+
+function plural(n, one, few, many) {
+  const a = Math.abs(n) % 100;
+  const b = a % 10;
+  if (a > 10 && a < 20) return many;
+  if (b > 1 && b < 5) return few;
+  if (b === 1) return one;
+  return many;
+}
+
+function fmt(n) {
+  const r = Math.round(n * 100) / 100;
+  return String(r).replace(".", ",");
+}
+
+function formatQty(min, max, unit, approx, label) {
+  if (min === null || max === null) return label || "по вкусу";
+  let a = min,
+    b = max,
+    u = unit;
+  if (unit === "г" && b >= 1000) {
+    a /= 1000;
+    b /= 1000;
+    u = "кг";
+  }
+  if (unit === "мл" && b >= 1000) {
+    a /= 1000;
+    b /= 1000;
+    u = "л";
+  }
+  const value = a === b ? fmt(a) : fmt(a) + "–" + fmt(b);
+  return (approx ? "≈ " : "") + value + (u ? " " + u : "");
+}
+
+function scaledQty(ing, q) {
+  const min = ing.min === null ? null : ing.min * q;
+  const max = ing.max === null ? null : ing.max * q;
+  return formatQty(min, max, ing.unit, ing.approx, ing.label);
+}
+
+const STICKERS = {
+  syrniki: "🥞",
+  "bliny-dough": "🥣",
+  "vareniki-dough": "🫓",
+  pelmeni: "🥟",
+  myaso: "🍖",
+  sup: "🍲",
+  "farsh-kapusta": "🥬",
+  "farsh-vegies": "🥔",
+  rebra: "🍖",
+  golen: "🍗",
+  nozhki: "🍗",
+  pechen: "🍗",
+  grudka: "🍗",
+  mintay: "🐟",
+  "zhazhka-morkov": "🥕",
+};
+
+const CURD_BOWL_SVG = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M10 28h44c0 14-10 24-22 24S10 42 10 28z" fill="#e3bfc4"/>
+  <ellipse cx="32" cy="28" rx="22" ry="6" fill="#fffdf8"/>
+  <ellipse cx="32" cy="28" rx="22" ry="6" fill="none" stroke="#d8b0b6" stroke-width="2"/>
+  <circle cx="23" cy="28" r="1.4" fill="#e8d8cb"/>
+  <circle cx="30" cy="26" r="1.4" fill="#e8d8cb"/>
+  <circle cx="37" cy="29" r="1.4" fill="#e8d8cb"/>
+  <circle cx="27" cy="31" r="1.4" fill="#e8d8cb"/>
+  <circle cx="40" cy="26" r="1.4" fill="#e8d8cb"/>
+</svg>`;
+
+const MINCE_SVG = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M8 30h48c0 14-11 24-24 24S8 44 8 30z" fill="#f6e9e2"/>
+  <path d="M8 30h48" stroke="#dcc3b8" stroke-width="2"/>
+  <path d="M12 30c2-8 10-12 20-12s18 4 20 12z" fill="#b56a63"/>
+  <circle cx="22" cy="27" r="2.2" fill="#c97f76"/>
+  <circle cx="30" cy="24" r="2.4" fill="#a85b55"/>
+  <circle cx="38" cy="27" r="2.2" fill="#c97f76"/>
+  <circle cx="27" cy="29" r="2" fill="#a85b55"/>
+  <circle cx="36" cy="28" r="2" fill="#c97f76"/>
+  <circle cx="44" cy="25" r="1.6" fill="#a85b55"/>
+  <circle cx="18" cy="28" r="1.6" fill="#c97f76"/>
+  <circle cx="32" cy="22" r="1.8" fill="#a85b55"/>
+  <circle cx="40" cy="22" r="1.6" fill="#c97f76"/>
+  <path d="M17 18q3-4 6-2" stroke="#7f9c6e" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M24 16q2-3 4-1" stroke="#6f8a5f" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>`;
+
+const PEPPER_SVG = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M32 16c-3 0-6 1-8 3c-5 1-9 5-9 11c0 4 2 8 4 11c-1 2-2 4-2 6c0 5 5 9 11 9h8c6 0 11-4 11-9c0-2-1-4-2-6c2-3 4-7 4-11c0-6-4-10-9-11c-2-2-5-3-8-3z" fill="#d9534f"/>
+  <path d="M32 18v30" stroke="#b83c3a" stroke-width="1.5" opacity=".45"/>
+  <path d="M23 27c-2 6 0 13 4 18" stroke="#b83c3a" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".45"/>
+  <path d="M41 27c2 6 0 13-4 18" stroke="#b83c3a" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".45"/>
+  <path d="M32 16c0-4 2-7 6-8" stroke="#5f7a4f" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M32 16c0-4-2-7-6-8" stroke="#6f8a5f" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="26" cy="30" rx="2.5" ry="7" fill="#e8736f" opacity=".55"/>
+</svg>`;
+
+const SVG_STICKERS = {
+  syrki: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="rotate(-10 32 32)">
+    <rect x="8" y="22" width="46" height="20" rx="9" fill="#7c4b3a"/>
+    <rect x="8" y="22" width="46" height="8" rx="9" fill="#96614a"/>
+    <ellipse cx="54" cy="32" rx="5" ry="10" fill="#fff6ec"/>
+    <ellipse cx="54" cy="32" rx="5" ry="10" fill="none" stroke="#7c4b3a" stroke-width="2"/>
+    <circle cx="52" cy="29" r="1.2" fill="#e7d6c6"/>
+    <circle cx="55" cy="33" r="1.2" fill="#e7d6c6"/>
+    <circle cx="52" cy="36" r="1.2" fill="#e7d6c6"/>
+  </g>
+</svg>`,
+  "bliny-tvorog": CURD_BOWL_SVG,
+  "vareniki-tvorog": CURD_BOWL_SVG,
+  "bliny-farsh": MINCE_SVG,
+  farsh: MINCE_SVG,
+  "farsh-perets": PEPPER_SVG,
+  "zhazhka-borshch": `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M32 22C24 22 14 28 12 38C10 48 18 56 32 56C46 56 54 48 52 38C50 28 40 22 32 22Z" fill="#8e4a6b"/>
+  <path d="M32 22C30 12 34 6 42 4C44 12 38 20 32 22Z" fill="#7f9c6e"/>
+  <path d="M32 22C34 12 30 6 22 4C20 12 26 20 32 22Z" fill="#6f8a5f"/>
+  <path d="M32 22C32 14 32 8 32 4" stroke="#5f7a4f" stroke-width="2" fill="none"/>
+  <path d="M32 56C32 58 32 60 32 62" stroke="#6b3550" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="22" cy="40" rx="2" ry="4" fill="#a9678a" opacity=".55"/>
+  <ellipse cx="42" cy="36" rx="1.6" ry="3" fill="#a9678a" opacity=".45"/>
+</svg>`,
+  golubtsy: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect x="8" y="30" width="44" height="16" rx="8" fill="#7f9c6e"/>
+  <ellipse cx="8" cy="38" rx="4" ry="8" fill="#f3e3c8"/>
+  <ellipse cx="8" cy="38" rx="4" ry="8" fill="none" stroke="#6f8a5f" stroke-width="1.5"/>
+  <path d="M14 30q6-4 12 0" stroke="#6f8a5f" stroke-width="1.5" fill="none"/>
+  <path d="M28 30q6-4 12 0" stroke="#6f8a5f" stroke-width="1.5" fill="none"/>
+  <rect x="16" y="18" width="40" height="14" rx="7" fill="#8fae7c"/>
+  <ellipse cx="16" cy="25" rx="3.5" ry="7" fill="#f3e3c8"/>
+  <ellipse cx="16" cy="25" rx="3.5" ry="7" fill="none" stroke="#6f8a5f" stroke-width="1.5"/>
+  <path d="M24 18q5-3 10 0" stroke="#6f8a5f" stroke-width="1.5" fill="none"/>
+</svg>`,
+};
+
+function stickerHTML(id) {
+  return SVG_STICKERS[id] || STICKERS[id] || "🍽️";
+}
+
+function cardHTML(c) {
+  const q = state[c.id] || 0;
+  const displayQty = q > 0 ? q : 1;
+  const label =
+    q > 0
+      ? "на " + q + " " + plural(q, "порцию", "порции", "порций")
+      : "на 1 порцию";
+  const rows = c.ingredients
+    .map((ing) => {
+      const note = ing.note
+        ? ' <span class="note">(' + ing.note + ")</span>"
+        : "";
+      return (
+        "<li><span>" +
+        ing.product +
+        "</span><span>" +
+        scaledQty(ing, displayQty) +
+        note +
+        "</span></li>"
+      );
+    })
+    .join("");
+  const controls =
+    q > 0
+      ? '<button class="step" data-act="dec" data-id="' +
+        c.id +
+        '" aria-label="меньше" type="button">−</button>' +
+        '<span class="count">' +
+        q +
+        "</span>" +
+        '<button class="step" data-act="inc" data-id="' +
+        c.id +
+        '" aria-label="больше" type="button">+</button>' +
+        '<span class="portions">' +
+        plural(q, "порция", "порции", "порций") +
+        "</span>"
+      : '<button class="add" data-act="add" data-id="' +
+        c.id +
+        '" type="button">Добавить</button>';
+  return (
+    '<article class="card' +
+    (q > 0 ? " active" : "") +
+    '" data-id="' +
+    c.id +
+    '" data-group="' +
+    c.group +
+    '">' +
+    '<div class="card-head">' +
+    '<div class="card-title"><span class="tag">' +
+    c.tag +
+    "</span><h3>" +
+    c.title +
+    "</h3></div>" +
+    '<span class="card-sticker" aria-hidden="true">' +
+    stickerHTML(c.id) +
+    "</span>" +
+    "</div>" +
+    '<div><p class="preview-label">' +
+    label +
+    '</p><ul class="ing">' +
+    rows +
+    "</ul></div>" +
+    '<div class="controls">' +
+    controls +
+    "</div>" +
+    "</article>"
+  );
+}
+
+function renderComponents() {
+  $("#components").innerHTML = GROUPS.map((g) => {
+    const items = COMPONENTS.filter((c) => c.group === g.id);
+    if (!items.length) return "";
+    return (
+      '<div class="group"><h3 class="group-title">' +
+      g.title +
+      "</h3>" +
+      '<div class="grid">' +
+      items.map(cardHTML).join("") +
+      "</div></div>"
+    );
+  }).join("");
+}
+
+function aggregate() {
+  const map = new Map();
+  COMPONENTS.forEach((c) => {
+    const q = state[c.id] || 0;
+    if (!q) return;
+    c.ingredients.forEach((ing) => {
+      let a = map.get(ing.product);
+      if (!a) {
+        a = {
+          name: ing.product,
+          min: 0,
+          max: 0,
+          unit: ing.unit || "",
+          approx: false,
+          hasNum: false,
+          label: "по вкусу",
+          sources: [],
+          unmeasured: [],
+        };
+        map.set(ing.product, a);
+      }
+      if (ing.min === null) {
+        a.unmeasured.push(c.title);
+        a.label = ing.label || "по вкусу";
+      } else {
+        a.min += ing.min * q;
+        a.max += ing.max * q;
+        a.hasNum = true;
+        a.unit = ing.unit;
+        a.approx = a.approx || !!ing.approx;
+        a.sources.push(c.title + " ×" + q);
+      }
+    });
+  });
+  return Array.from(map.values());
+}
+
+function renderShopping() {
+  const items = aggregate();
+  const host = $("#shopping");
+  const hint = $("#shop-hint");
+  if (!items.length) {
+    host.innerHTML =
+      '<p class="empty">Пока ничего не выбрано — добавь блюда выше, и список соберётся сам.</p>';
+    hint.textContent = "";
+    return;
+  }
+  hint.textContent =
+    "Позиций: " +
+    items.length +
+    ". Отмечай купленное — список сохранится в браузере.";
+  host.innerHTML =
+    '<ul class="shop-list">' +
+    items
+      .map((it) => {
+        let amount = it.hasNum
+          ? formatQty(it.min, it.max, it.unit, it.approx)
+          : it.label || "по вкусу";
+        if (it.hasNum && it.unmeasured.length)
+          amount += " + " + (it.label || "по вкусу");
+        const parts = [];
+        if (it.sources.length) parts.push(it.sources.join(" · "));
+        const extra = it.unmeasured.filter((t) => t !== it.name);
+        if (extra.length) {
+          parts.push(
+            it.label === "вес не указан"
+              ? extra.join(" · ")
+              : "по вкусу: " + extra.join(" · "),
+          );
+        }
+        const isBought = bought.has(it.name);
+        return (
+          '<li class="shop-item' +
+          (isBought ? " bought" : "") +
+          '">' +
+          '<label><input type="checkbox" data-buy="' +
+          it.name +
+          '"' +
+          (isBought ? " checked" : "") +
+          '><span class="pname">' +
+          it.name +
+          "</span></label>" +
+          '<span class="pamount">' +
+          amount +
+          "</span>" +
+          '<div class="src">' +
+          parts.join(" · ") +
+          "</div>" +
+          "</li>"
+        );
+      })
+      .join("") +
+    "</ul>";
+}
+
+function render() {
+  renderComponents();
+  renderShopping();
+  save();
+}
+
+function buildText() {
+  const items = aggregate();
+  if (!items.length) return "Список покупок пуст.";
+  return items
+    .map((it) => {
+      let amount = it.hasNum
+        ? formatQty(it.min, it.max, it.unit, it.approx)
+        : it.label || "по вкусу";
+      if (it.hasNum && it.unmeasured.length)
+        amount += " + " + (it.label || "по вкусу");
+      return "— " + it.name + ": " + amount;
+    })
+    .join("\n");
+}
+
+function save() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ state: state, bought: Array.from(bought) }),
+    );
+  } catch (e) {}
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.state) {
+      Object.keys(state).forEach((id) => {
+        if (typeof data.state[id] === "number")
+          state[id] = data.state[id];
+      });
+    }
+    if (Array.isArray(data.bought))
+      data.bought.forEach((n) => bought.add(n));
+  } catch (e) {}
+}
+
+let toastTimer;
+function toast(message) {
+  let el = document.querySelector(".toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.className = "toast";
+    document.body.appendChild(el);
+  }
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+async function copyList() {
+  const text = buildText();
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("Список скопирован");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      toast("Список скопирован");
+    } catch (_) {
+      toast("Не удалось скопировать");
+    }
+    ta.remove();
+  }
+}
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-act]");
+  if (!btn) return;
+  const id = btn.dataset.id;
+  if (!(id in state)) return;
+  const act = btn.dataset.act;
+  if (act === "add") state[id] = 1;
+  if (act === "inc") state[id] = Math.min(12, state[id] + 1);
+  if (act === "dec") state[id] = Math.max(0, state[id] - 1);
+  render();
+});
+
+document.addEventListener("change", (e) => {
+  if (e.target.matches("[data-buy]")) {
+    const name = e.target.dataset.buy;
+    if (e.target.checked) bought.add(name);
+    else bought.delete(name);
+    renderShopping();
+    save();
+  }
+});
+
+$("#copy").addEventListener("click", copyList);
+$("#clear").addEventListener("click", () => {
+  COMPONENTS.forEach((c) => {
+    state[c.id] = 0;
+  });
+  bought.clear();
+  render();
+  toast("Список очищен");
+});
+
+const TAB_KEY = "cook-active-tab-v1";
+const tabButtons = document.querySelectorAll("[data-tab]");
+const tabPanels = {
+  prep: document.getElementById("panel-prep"),
+  grocery: document.getElementById("panel-grocery"),
+  menu: document.getElementById("panel-menu"),
+};
+
+function activateTab(key) {
+  const btn = Array.from(tabButtons).find(
+    (b) => b.dataset.tab === key,
+  );
+  if (!btn) return;
+  tabButtons.forEach((b) => {
+    const active = b === btn;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  Object.entries(tabPanels).forEach(([k, el]) => {
+    el.classList.toggle("hidden", k !== key);
+  });
+  try {
+    localStorage.setItem(TAB_KEY, key);
+  } catch (e) {}
+}
+
+tabButtons.forEach((btn, index) => {
+  btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+  btn.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next =
+      e.key === "ArrowRight"
+        ? (index + 1) % tabButtons.length
+        : (index - 1 + tabButtons.length) % tabButtons.length;
+    tabButtons[next].focus();
+    tabButtons[next].click();
+  });
+});
+
+const WEEK_KEY = "cook-week-plan-v1";
+
+function emptyMenu() {
+  return {
+    breakfast: null,
+    snack: null,
+    lunch: { garnish: null, protein: null },
+    dinner: { garnish: null, protein: null },
+  };
+}
+
+let weekMenu = emptyMenu();
+let pendingGarnish = null;
+
+function saveWeek() {
+  try {
+    localStorage.setItem(WEEK_KEY, JSON.stringify({ menu: weekMenu }));
+  } catch (e) {}
+}
+
+function loadWeek() {
+  try {
+    const raw = localStorage.getItem(WEEK_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    const source = data.menu || (data.plan && data.plan.mon);
+    if (!source) return;
+    weekMenu = Object.assign(emptyMenu(), source);
+    weekMenu.lunch = Object.assign(
+      { garnish: null, protein: null },
+      source.lunch || {},
+    );
+    weekMenu.dinner = Object.assign(
+      { garnish: null, protein: null },
+      source.dinner || {},
+    );
+  } catch (e) {}
+}
+
+function menuItemType(item) {
+  const section = item.closest(".menu-section");
+  if (!section) return null;
+  const title = section.querySelector(".menu-section-title");
+  if (!title) return null;
+  const text = title.textContent.toLowerCase();
+  if (text.includes("завтрак")) return "breakfast";
+  if (text.includes("перекус")) return "snack";
+  if (text.includes("гарниры")) return "garnish";
+  if (text.includes("белок")) return "protein";
+  return null;
+}
+
+function menuItemName(item) {
+  const el = item.querySelector(".menu-item-name");
+  return el ? el.textContent.trim().replace(/\s+/g, " ") : "";
+}
+
+function menuItemAmount(item) {
+  const el = item.querySelector(".menu-item-amount");
+  return el ? el.textContent.trim().replace(/\s+/g, " ") : "";
+}
+
+function handleMenuPick(type, name, amount) {
+  if (type === "breakfast") {
+    weekMenu.breakfast = { name: name, amount: amount };
+    toast("Завтрак: " + name);
+  } else if (type === "snack") {
+    weekMenu.snack = { name: name, amount: amount };
+    toast("Перекус: " + name);
+  } else if (type === "garnish") {
+    pendingGarnish = { name: name, amount: amount };
+    toast("Гарнир выбран — теперь белок");
+  } else if (type === "protein") {
+    if (!pendingGarnish) {
+      toast("Сначала выбери гарнир");
+      return;
+    }
+    const pair = {
+      garnish: pendingGarnish,
+      protein: { name: name, amount: amount },
+    };
+    let target;
+    if (!weekMenu.lunch.garnish || !weekMenu.lunch.protein)
+      target = "lunch";
+    else if (!weekMenu.dinner.garnish || !weekMenu.dinner.protein)
+      target = "dinner";
+    else target = "dinner";
+    weekMenu[target] = pair;
+    pendingGarnish = null;
+    toast(target === "lunch" ? "Обед собран" : "Ужин собран");
+  }
+  renderWeek();
+  saveWeek();
+}
+
+function renderWeek() {
+  const planHost = $("#week-plan");
+  const hintHost = $("#week-hint");
+  if (!planHost) return;
+  const slots = [
+    { key: "breakfast", label: "Завтрак" },
+    { key: "lunch", label: "Обед" },
+    { key: "dinner", label: "Ужин" },
+    { key: "snack", label: "Перекус" },
+  ];
+  planHost.innerHTML =
+    '<div class="week-plan-card">' +
+    slots
+      .map((slot) => {
+        let value = '<span class="week-slot-empty">—</span>';
+        let remove = "";
+        if (slot.key === "breakfast" || slot.key === "snack") {
+          const item = weekMenu[slot.key];
+          if (item) {
+            value =
+              '<span class="plan-item">' + item.name + "</span>";
+            remove =
+              '<button class="slot-remove" data-remove="' +
+              slot.key +
+              '" type="button" aria-label="Убрать">×</button>';
+          }
+        } else {
+          const pair = weekMenu[slot.key];
+          if (pair.garnish && pair.protein) {
+            value =
+              '<span class="plan-item">' +
+              pair.garnish.name +
+              '</span><span class="plan-plus"> + </span><span class="plan-item">' +
+              pair.protein.name +
+              "</span>";
+            remove =
+              '<button class="slot-remove" data-remove="' +
+              slot.key +
+              '" type="button" aria-label="Убрать">×</button>';
+          }
+        }
+        return (
+          '<div class="week-slot"><span class="week-slot-label">' +
+          slot.label +
+          '</span><div class="week-slot-value">' +
+          value +
+          "</div>" +
+          remove +
+          "</div>"
+        );
+      })
+      .join("") +
+    "</div>";
+  if (hintHost) {
+    hintHost.textContent = pendingGarnish
+      ? "Выбран гарнир: " +
+        pendingGarnish.name +
+        ". Теперь выбери белок — пара уйдёт в обед или ужин."
+      : "";
+  }
+  document.querySelectorAll(".menu-item").forEach((item) => {
+    const type = menuItemType(item);
+    const name = menuItemName(item);
+    let inPlan = false;
+    if (type === "breakfast")
+      inPlan = !!(
+        weekMenu.breakfast && weekMenu.breakfast.name === name
+      );
+    if (type === "snack")
+      inPlan = !!(weekMenu.snack && weekMenu.snack.name === name);
+    if (type === "garnish")
+      inPlan = !!(
+        (weekMenu.lunch.garnish &&
+          weekMenu.lunch.garnish.name === name) ||
+        (weekMenu.dinner.garnish &&
+          weekMenu.dinner.garnish.name === name) ||
+        (pendingGarnish && pendingGarnish.name === name)
+      );
+    if (type === "protein")
+      inPlan = !!(
+        (weekMenu.lunch.protein &&
+          weekMenu.lunch.protein.name === name) ||
+        (weekMenu.dinner.protein &&
+          weekMenu.dinner.protein.name === name)
+      );
+    item.classList.toggle("in-plan", inPlan);
+  });
+}
+
+document.addEventListener("click", (e) => {
+  const menuItem = e.target.closest(".menu-item");
+  if (menuItem) {
+    const type = menuItemType(menuItem);
+    if (type) {
+      handleMenuPick(
+        type,
+        menuItemName(menuItem),
+        menuItemAmount(menuItem),
+      );
+    }
+    return;
+  }
+  const removeBtn = e.target.closest("[data-remove]");
+  if (removeBtn) {
+    const key = removeBtn.dataset.remove;
+    if (key === "breakfast" || key === "snack") weekMenu[key] = null;
+    else weekMenu[key] = { garnish: null, protein: null };
+    renderWeek();
+    saveWeek();
+    return;
+  }
+  if (e.target.closest("#clear-day")) {
+    weekMenu = emptyMenu();
+    pendingGarnish = null;
+    renderWeek();
+    saveWeek();
+    toast("Меню очищено");
+  }
+});
+
+load();
+renderComponents();
+renderShopping();
+loadWeek();
+renderWeek();
+
+try {
+  const savedTab = localStorage.getItem(TAB_KEY);
+  if (savedTab && tabPanels[savedTab]) activateTab(savedTab);
+} catch (e) {}
