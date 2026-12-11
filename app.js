@@ -792,6 +792,14 @@ document.addEventListener("change", (e) => {
     renderShopping();
     save();
   }
+  if (e.target.matches("[data-grocery-bought]")) {
+    const index = parseInt(e.target.dataset.groceryBought, 10);
+    if (!Number.isNaN(index) && groceryList[index]) {
+      groceryList[index].bought = e.target.checked;
+      renderGroceryList();
+      saveGroceryList();
+    }
+  }
 });
 
 $("#copy").addEventListener("click", copyList);
@@ -938,6 +946,7 @@ function handleMenuPick(type, name, amount) {
   }
   renderWeek();
   saveWeek();
+  renderNutrition();
 }
 
 function renderWeek() {
@@ -1049,6 +1058,7 @@ document.addEventListener("click", (e) => {
     else weekMenu[key] = { garnish: null, protein: null };
     renderWeek();
     saveWeek();
+    renderNutrition();
     return;
   }
   if (e.target.closest("#clear-day")) {
@@ -1056,6 +1066,7 @@ document.addEventListener("click", (e) => {
     pendingGarnish = null;
     renderWeek();
     saveWeek();
+    renderNutrition();
     toast("Меню очищено");
   }
 });
@@ -1142,6 +1153,213 @@ const GROCERY = [
     ],
   },
 ];
+
+const NUTRITION = {
+  "Творог с бананом": {
+    kcal: 300,
+    protein: 25,
+    fat: 8,
+    carbs: 35,
+    fiber: 3,
+    veg: 0,
+  },
+  Сырники: { kcal: 350, protein: 20, fat: 15, carbs: 40, fiber: 2, veg: 0 },
+  Сырки: { kcal: 250, protein: 10, fat: 12, carbs: 30, fiber: 1, veg: 0 },
+  "Блины с творогом": {
+    kcal: 350,
+    protein: 18,
+    fat: 12,
+    carbs: 45,
+    fiber: 2,
+    veg: 0,
+  },
+  "Блины с мясом": {
+    kcal: 400,
+    protein: 22,
+    fat: 18,
+    carbs: 40,
+    fiber: 2,
+    veg: 0,
+  },
+  "2 яйца": { kcal: 140, protein: 12, fat: 10, carbs: 1, fiber: 0, veg: 0 },
+  "Квашеная капуста": {
+    kcal: 20,
+    protein: 1,
+    fat: 0,
+    carbs: 4,
+    fiber: 2,
+    veg: 100,
+  },
+  "Салат со свёклой и сыром": {
+    kcal: 200,
+    protein: 7,
+    fat: 12,
+    carbs: 12,
+    fiber: 2,
+    veg: 150,
+  },
+  "Лаваш с ветчиной и сыром": {
+    kcal: 350,
+    protein: 18,
+    fat: 15,
+    carbs: 35,
+    fiber: 2,
+    veg: 30,
+  },
+  "Протеиновый пудинг Dr. Corner": {
+    kcal: 150,
+    protein: 20,
+    fat: 5,
+    carbs: 8,
+    fiber: 1,
+    veg: 0,
+  },
+  "Рис отварной": {
+    kcal: 200,
+    protein: 4,
+    fat: 1,
+    carbs: 42,
+    fiber: 1,
+    veg: 0,
+  },
+  Макароны: { kcal: 230, protein: 8, fat: 1, carbs: 45, fiber: 2, veg: 0 },
+  "Гречка отварная": {
+    kcal: 170,
+    protein: 6,
+    fat: 1,
+    carbs: 35,
+    fiber: 5,
+    veg: 0,
+  },
+  "Перловка отварная": {
+    kcal: 190,
+    protein: 6,
+    fat: 1,
+    carbs: 40,
+    fiber: 6,
+    veg: 0,
+  },
+  "Булгур с киноа («Националь»)": {
+    kcal: 200,
+    protein: 6,
+    fat: 1,
+    carbs: 40,
+    fiber: 5,
+    veg: 0,
+  },
+  "Картофель отварной/запечённый": {
+    kcal: 130,
+    protein: 3,
+    fat: 0,
+    carbs: 30,
+    fiber: 3,
+    veg: 150,
+  },
+  "Рагу овощное": {
+    kcal: 120,
+    protein: 4,
+    fat: 3,
+    carbs: 20,
+    fiber: 8,
+    veg: 225,
+  },
+  "Капуста тушёная": {
+    kcal: 80,
+    protein: 2,
+    fat: 2,
+    carbs: 12,
+    fiber: 4,
+    veg: 150,
+  },
+  "Овощной салат": {
+    kcal: 50,
+    protein: 2,
+    fat: 2,
+    carbs: 8,
+    fiber: 3,
+    veg: 175,
+  },
+  "Куриная грудка": {
+    kcal: 200,
+    protein: 30,
+    fat: 5,
+    carbs: 0,
+    fiber: 0,
+    veg: 0,
+  },
+  "Куриная грудка варёно-копчёная (Волковская)": {
+    kcal: 180,
+    protein: 25,
+    fat: 6,
+    carbs: 1,
+    fiber: 0,
+    veg: 0,
+  },
+  "Куриные котлеты": {
+    kcal: 220,
+    protein: 25,
+    fat: 10,
+    carbs: 8,
+    fiber: 1,
+    veg: 30,
+  },
+  "Куриные фрикадельки/тефтели на пару": {
+    kcal: 200,
+    protein: 25,
+    fat: 8,
+    carbs: 6,
+    fiber: 1,
+    veg: 20,
+  },
+  "Свиная запеканка": {
+    kcal: 250,
+    protein: 18,
+    fat: 15,
+    carbs: 12,
+    fiber: 1,
+    veg: 30,
+  },
+  "Запеканка куриная": {
+    kcal: 180,
+    protein: 20,
+    fat: 8,
+    carbs: 6,
+    fiber: 1,
+    veg: 40,
+  },
+  "Оладьи из печени": {
+    kcal: 220,
+    protein: 18,
+    fat: 10,
+    carbs: 15,
+    fiber: 2,
+    veg: 40,
+  },
+  "Минтай (филе)": {
+    kcal: 100,
+    protein: 20,
+    fat: 1,
+    carbs: 0,
+    fiber: 0,
+    veg: 0,
+  },
+  "Кальмары, фаршированные гречкой и яйцом": {
+    kcal: 220,
+    protein: 20,
+    fat: 6,
+    carbs: 20,
+    fiber: 2,
+    veg: 0,
+  },
+  "Куриное филе в кунжутном соусе": {
+    kcal: 250,
+    protein: 30,
+    fat: 10,
+    carbs: 10,
+    fiber: 1,
+    veg: 0,
+  },
+};
 
 function renderGrocery() {
   const host = $("#grocery");
@@ -1237,15 +1455,25 @@ function renderGroceryList() {
   host.innerHTML =
     '<div class="grocery-list">' +
     groceryList
-      .map(
-        (entry, index) =>
-          '<div class="grocery-list-item">' +
+      .map((entry, index) => {
+        const bought = !!entry.bought;
+        return (
+          '<div class="grocery-list-item' +
+          (bought ? " bought" : "") +
+          '">' +
+          '<label class="grocery-list-check">' +
+          '<input type="checkbox" data-grocery-bought="' +
+          index +
+          '"' +
+          (bought ? " checked" : "") +
+          ">" +
           '<span class="grocery-list-icon">' +
           entry.icon +
           "</span>" +
           '<span class="grocery-list-name">' +
           entry.name +
           "</span>" +
+          "</label>" +
           '<span class="grocery-list-qty">' +
           formatNum(entry.qty) +
           " " +
@@ -1254,8 +1482,9 @@ function renderGroceryList() {
           '<button class="slot-remove" data-remove-grocery="' +
           index +
           '" type="button" aria-label="Убрать">×</button>' +
-          "</div>",
-      )
+          "</div>"
+        );
+      })
       .join("") +
     "</div>";
 }
@@ -1272,10 +1501,17 @@ function changeGroceryQty(name, delta) {
   );
   if (!entry) {
     if (delta <= 0) return;
-    entry = { name: name, icon: item.icon, qty: 0, unit: "шт" };
+    entry = {
+      name: name,
+      icon: item.icon,
+      qty: 0,
+      unit: "шт",
+      bought: false,
+    };
     groceryList.push(entry);
   }
   entry.qty += delta;
+  entry.bought = false;
   if (entry.qty <= 0) {
     groceryList = groceryList.filter((e) => e !== entry);
   }
@@ -1283,6 +1519,195 @@ function changeGroceryQty(name, delta) {
   renderGroceryList();
   saveGroceryList();
 }
+
+const TARGETS_KEY = "cook-nutrition-targets-v1";
+const DEFAULT_TARGETS = {
+  kcal: 2000,
+  protein: 120,
+  fat: 70,
+  carbs: 250,
+  fiber: 25,
+  veg: 400,
+};
+const targets = Object.assign({}, DEFAULT_TARGETS);
+
+function loadTargets() {
+  try {
+    const raw = localStorage.getItem(TARGETS_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    Object.keys(DEFAULT_TARGETS).forEach((key) => {
+      if (typeof data[key] === "number") targets[key] = data[key];
+    });
+  } catch (e) {}
+}
+
+function saveTargets() {
+  try {
+    localStorage.setItem(TARGETS_KEY, JSON.stringify(targets));
+  } catch (e) {}
+}
+
+function syncTargetInputs() {
+  Object.keys(DEFAULT_TARGETS).forEach((key) => {
+    const el = document.getElementById("target-" + key);
+    if (el) el.value = targets[key];
+  });
+}
+
+function selectedMenuItems() {
+  const items = [];
+  if (weekMenu.breakfast) items.push(weekMenu.breakfast);
+  if (weekMenu.snack) items.push(weekMenu.snack);
+  if (weekMenu.lunch.garnish) items.push(weekMenu.lunch.garnish);
+  if (weekMenu.lunch.protein) items.push(weekMenu.lunch.protein);
+  if (weekMenu.dinner.garnish) items.push(weekMenu.dinner.garnish);
+  if (weekMenu.dinner.protein) items.push(weekMenu.dinner.protein);
+  return items;
+}
+
+function menuNutrition() {
+  const total = { kcal: 0, protein: 0, fat: 0, carbs: 0, fiber: 0, veg: 0 };
+  selectedMenuItems().forEach((item) => {
+    const n = NUTRITION[item.name];
+    if (!n) return;
+    total.kcal += n.kcal;
+    total.protein += n.protein;
+    total.fat += n.fat;
+    total.carbs += n.carbs;
+    total.fiber += n.fiber;
+    total.veg += n.veg;
+  });
+  return total;
+}
+
+function nutritionCard(title, data) {
+  const rows = [
+    ["Калории", data.kcal, "ккал"],
+    ["Белки", data.protein, "г"],
+    ["Жиры", data.fat, "г"],
+    ["Углеводы", data.carbs, "г"],
+    ["Клетчатка", data.fiber, "г"],
+    ["Овощи", data.veg, "г"],
+  ];
+  return (
+    '<div class="nutrition-card"><h4>' +
+    title +
+    "</h4>" +
+    rows
+      .map(
+        (row) =>
+          '<div class="nut-row"><span>' +
+          row[0] +
+          "</span><span>" +
+          formatNum(row[1]) +
+          " " +
+          row[2] +
+          "</span></div>",
+      )
+      .join("") +
+    "</div>"
+  );
+}
+
+function balanceItem(label, value, target, unit) {
+  const diff = target - value;
+  const ok = diff <= 0;
+  return (
+    '<div class="balance-item ' +
+    (ok ? "good" : "bad") +
+    '">' +
+    label +
+    ": " +
+    formatNum(value) +
+    " / " +
+    formatNum(target) +
+    " " +
+    unit +
+    " — " +
+    (ok ? "норма" : "не хватает " + formatNum(diff) + " " + unit) +
+    "</div>"
+  );
+}
+
+function renderNutrition() {
+  const host = $("#nutrition-summary");
+  if (!host) return;
+  const day = menuNutrition();
+  if (day.kcal <= 0) {
+    host.innerHTML =
+      '<p class="empty">Меню пока пустое — выбери блюда выше.</p>';
+    return;
+  }
+  const five = {
+    kcal: day.kcal * 5,
+    protein: day.protein * 5,
+    fat: day.fat * 5,
+    carbs: day.carbs * 5,
+    fiber: day.fiber * 5,
+    veg: day.veg * 5,
+  };
+  const kcalOk =
+    day.kcal >= targets.kcal * 0.9 && day.kcal <= targets.kcal * 1.1;
+  let kcalText;
+  if (kcalOk) kcalText = "норма";
+  else if (day.kcal < targets.kcal * 0.9)
+    kcalText = "не хватает " + formatNum(targets.kcal - day.kcal) + " ккал";
+  else kcalText = "перебор " + formatNum(day.kcal - targets.kcal) + " ккал";
+  const portions = selectedMenuItems()
+    .map((item) => {
+      const n = NUTRITION[item.name];
+      if (!n) return "";
+      return (
+        '<div class="nut-row"><span>' +
+        item.name +
+        "</span><span>" +
+        formatNum(n.kcal) +
+        " ккал · Б" +
+        formatNum(n.protein) +
+        " Ж" +
+        formatNum(n.fat) +
+        " У" +
+        formatNum(n.carbs) +
+        "</span></div>"
+      );
+    })
+    .join("");
+  host.innerHTML =
+    '<div class="nutrition-grid">' +
+    nutritionCard("На день", day) +
+    nutritionCard("На 5 дней", five) +
+    "</div>" +
+    '<div class="nutrition-card nutrition-portions"><h4>По порциям</h4>' +
+    portions +
+    "</div>" +
+    '<div class="balance-card"><h4>Баланс</h4>' +
+    '<div class="balance-item ' +
+    (kcalOk ? "good" : "bad") +
+    '">Калории: ' +
+    formatNum(day.kcal) +
+    " / " +
+    formatNum(targets.kcal) +
+    " ккал — " +
+    kcalText +
+    "</div>" +
+    balanceItem("Белок", day.protein, targets.protein, "г") +
+    balanceItem("Овощи", day.veg, targets.veg, "г") +
+    balanceItem("Клетчатка", day.fiber, targets.fiber, "г") +
+    "</div>";
+}
+
+document.addEventListener("input", (e) => {
+  const id = e.target.id;
+  if (!id || id.indexOf("target-") !== 0) return;
+  const key = id.slice(7);
+  if (!(key in DEFAULT_TARGETS)) return;
+  const value = parseFloat(e.target.value);
+  if (Number.isNaN(value) || value < 0) return;
+  targets[key] = value;
+  saveTargets();
+  renderNutrition();
+});
 
 document.addEventListener("click", (e) => {
   const addBtn = e.target.closest("[data-grocery-add]");
@@ -1326,6 +1751,9 @@ renderComponents();
 renderShopping();
 loadWeek();
 renderWeek();
+loadTargets();
+syncTargetInputs();
+renderNutrition();
 renderGrocery();
 loadGroceryList();
 renderGroceryList();
