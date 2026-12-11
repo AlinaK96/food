@@ -863,6 +863,42 @@ function emptyMenu() {
   };
 }
 
+function parseAmount(amount) {
+  const text = String(amount || "").replace(/,/g, ".");
+  const match = text.match(
+    /(\d+(?:\.\d+)?)\s*(?:[–-]\s*\d+(?:\.\d+)?)?\s*(г|шт|мл|уп)?/,
+  );
+  if (!match) return { qty: 1, unit: "шт" };
+  const qty = parseFloat(match[1]);
+  return {
+    qty: qty > 0 ? qty : 1,
+    unit: match[2] || "шт",
+  };
+}
+
+function makePlanItem(name, amount) {
+  const parsed = parseAmount(amount);
+  return {
+    name: name,
+    amount: amount,
+    qty: parsed.qty,
+    base: parsed.qty,
+    unit: parsed.unit,
+  };
+}
+
+function normalizePlanItem(item) {
+  if (!item) return null;
+  const parsed = parseAmount(item.amount || "");
+  return {
+    name: item.name,
+    amount: item.amount || "",
+    qty: typeof item.qty === "number" ? item.qty : parsed.qty,
+    base: typeof item.base === "number" ? item.base : parsed.qty,
+    unit: item.unit || parsed.unit,
+  };
+}
+
 let weekMenu = emptyMenu();
 let pendingGarnish = null;
 
@@ -880,19 +916,24 @@ function loadWeek() {
     const source = data.menu || (data.plan && data.plan.mon);
     if (!source) return;
     weekMenu = Object.assign(emptyMenu(), source);
-    weekMenu.snack = Array.isArray(source.snack)
-      ? source.snack
-      : source.snack
-        ? [source.snack]
-        : [];
-    weekMenu.lunch = Object.assign(
-      { garnish: null, protein: null },
-      source.lunch || {},
-    );
-    weekMenu.dinner = Object.assign(
-      { garnish: null, protein: null },
-      source.dinner || {},
-    );
+    weekMenu.breakfast = normalizePlanItem(source.breakfast);
+    weekMenu.snack = (
+      Array.isArray(source.snack)
+        ? source.snack
+        : source.snack
+          ? [source.snack]
+          : []
+    )
+      .map(normalizePlanItem)
+      .filter(Boolean);
+    weekMenu.lunch = {
+      garnish: normalizePlanItem(source.lunch && source.lunch.garnish),
+      protein: normalizePlanItem(source.lunch && source.lunch.protein),
+    };
+    weekMenu.dinner = {
+      garnish: normalizePlanItem(source.dinner && source.dinner.garnish),
+      protein: normalizePlanItem(source.dinner && source.dinner.protein),
+    };
   } catch (e) {}
 }
 
@@ -922,18 +963,18 @@ function menuItemAmount(item) {
 
 function handleMenuPick(type, name, amount) {
   if (type === "breakfast") {
-    weekMenu.breakfast = { name: name, amount: amount };
+    weekMenu.breakfast = makePlanItem(name, amount);
     toast("Завтрак: " + name);
   } else if (type === "snack") {
     if (!Array.isArray(weekMenu.snack)) weekMenu.snack = [];
     if (!weekMenu.snack.some((s) => s.name === name)) {
-      weekMenu.snack.push({ name: name, amount: amount });
+      weekMenu.snack.push(makePlanItem(name, amount));
       toast("Перекус: " + name);
     } else {
       toast("Уже в перекусе");
     }
   } else if (type === "garnish") {
-    pendingGarnish = { name: name, amount: amount };
+    pendingGarnish = makePlanItem(name, amount);
     toast("Гарнир выбран — теперь белок");
   } else if (type === "protein") {
     if (!pendingGarnish) {
@@ -942,7 +983,7 @@ function handleMenuPick(type, name, amount) {
     }
     const pair = {
       garnish: pendingGarnish,
-      protein: { name: name, amount: amount },
+      protein: makePlanItem(name, amount),
     };
     let target;
     if (!weekMenu.lunch.garnish || !weekMenu.lunch.protein)
@@ -957,6 +998,24 @@ function handleMenuPick(type, name, amount) {
   renderWeek();
   saveWeek();
   renderNutrition();
+}
+
+function planItemHTML(item, key) {
+  return (
+    '<span class="plan-item">' +
+    item.name +
+    "</span>" +
+    '<span class="plan-qty-wrap">' +
+    '<input type="number" class="plan-qty" data-plan-qty="' +
+    key +
+    '" min="0.1" step="0.1" value="' +
+    item.qty +
+    '">' +
+    '<span class="plan-unit">' +
+    item.unit +
+    "</span>" +
+    "</span>"
+  );
 }
 
 function renderWeek() {
@@ -978,7 +1037,7 @@ function renderWeek() {
         if (slot.key === "breakfast") {
           const item = weekMenu.breakfast;
           if (item) {
-            value = '<span class="plan-item">' + item.name + "</span>";
+            value = planItemHTML(item, "breakfast");
             remove =
               '<button class="slot-remove" data-remove="breakfast" type="button" aria-label="Убрать">×</button>';
           }
@@ -990,9 +1049,9 @@ function renderWeek() {
               snacks
                 .map(
                   (snack, index) =>
-                    '<div class="snack-plan-item"><span class="plan-item">' +
-                    snack.name +
-                    '</span><button class="slot-remove" data-remove-snack="' +
+                    '<div class="snack-plan-item">' +
+                    planItemHTML(snack, "snack:" + index) +
+                    '<button class="slot-remove" data-remove-snack="' +
                     index +
                     '" type="button" aria-label="Убрать">×</button></div>',
                 )
@@ -1003,11 +1062,9 @@ function renderWeek() {
           const pair = weekMenu[slot.key];
           if (pair.garnish && pair.protein) {
             value =
-              '<span class="plan-item">' +
-              pair.garnish.name +
-              '</span><span class="plan-plus"> + </span><span class="plan-item">' +
-              pair.protein.name +
-              "</span>";
+              planItemHTML(pair.garnish, slot.key + ":garnish") +
+              '<span class="plan-plus"> + </span>' +
+              planItemHTML(pair.protein, slot.key + ":protein");
             remove =
               '<button class="slot-remove" data-remove="' +
               slot.key +
@@ -1606,10 +1663,25 @@ function selectedMenuItems() {
   return items;
 }
 
+function scaledNutrition(item) {
+  const n = NUTRITION[item.name];
+  if (!n) return null;
+  const base = item.base || 1;
+  const qty = item.qty || base;
+  const factor = qty / base;
+  return {
+    kcal: n.kcal * factor,
+    protein: n.protein * factor,
+    fat: n.fat * factor,
+    carbs: n.carbs * factor,
+    fiber: n.fiber * factor,
+  };
+}
+
 function menuNutrition() {
   const total = { kcal: 0, protein: 0, fat: 0, carbs: 0, fiber: 0 };
   selectedMenuItems().forEach((item) => {
-    const n = NUTRITION[item.name];
+    const n = scaledNutrition(item);
     if (!n) return;
     total.kcal += n.kcal;
     total.protein += n.protein;
@@ -1677,13 +1749,6 @@ function renderNutrition() {
       '<p class="empty">Меню пока пустое — выбери блюда выше.</p>';
     return;
   }
-  const five = {
-    kcal: day.kcal * 5,
-    protein: day.protein * 5,
-    fat: day.fat * 5,
-    carbs: day.carbs * 5,
-    fiber: day.fiber * 5,
-  };
   const kcalOk =
     day.kcal >= targets.kcal * 0.9 && day.kcal <= targets.kcal * 1.1;
   let kcalText;
@@ -1693,12 +1758,16 @@ function renderNutrition() {
   else kcalText = "перебор " + formatNum(day.kcal - targets.kcal) + " ккал";
   const portions = selectedMenuItems()
     .map((item) => {
-      const n = NUTRITION[item.name];
+      const n = scaledNutrition(item);
       if (!n) return "";
       return (
         '<div class="nut-row"><span>' +
         item.name +
-        "</span><span>" +
+        " (" +
+        formatNum(item.qty) +
+        " " +
+        item.unit +
+        ")</span><span>" +
         formatNum(n.kcal) +
         " ккал · Б" +
         formatNum(n.protein) +
@@ -1713,7 +1782,6 @@ function renderNutrition() {
   host.innerHTML =
     '<div class="nutrition-grid">' +
     nutritionCard("На день", day) +
-    nutritionCard("На 5 дней", five) +
     "</div>" +
     '<div class="nutrition-card nutrition-portions"><h4>По порциям</h4>' +
     portions +
@@ -1742,6 +1810,28 @@ document.addEventListener("input", (e) => {
   if (Number.isNaN(value) || value < 0) return;
   targets[key] = value;
   saveTargets();
+  renderNutrition();
+});
+
+document.addEventListener("input", (e) => {
+  const key = e.target.dataset.planQty;
+  if (!key) return;
+  const value = parseFloat(e.target.value);
+  if (Number.isNaN(value) || value <= 0) return;
+  const parts = key.split(":");
+  if (parts[0] === "snack") {
+    const index = parseInt(parts[1], 10);
+    if (weekMenu.snack[index]) weekMenu.snack[index].qty = value;
+  } else if (parts.length === 2) {
+    const slot = parts[0];
+    const part = parts[1];
+    if (weekMenu[slot] && weekMenu[slot][part]) {
+      weekMenu[slot][part].qty = value;
+    }
+  } else if (weekMenu[parts[0]]) {
+    weekMenu[parts[0]].qty = value;
+  }
+  saveWeek();
   renderNutrition();
 });
 
