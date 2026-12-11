@@ -9,6 +9,10 @@
   <body>
     <header class="app-header">
       <div class="wrap app-header-inner">
+        <div class="app-brand">
+          <span class="app-brand-icon">🧊</span>
+          <span class="app-brand-name">Морозилка</span>
+        </div>
         <nav class="tabs" role="tablist" aria-label="Разделы">
           <button
             class="tab active"
@@ -17,7 +21,7 @@
             aria-selected="true"
             data-tab="prep"
           >
-            Заготовки
+            🧊 Заготовки
           </button>
           <button
             class="tab"
@@ -26,7 +30,7 @@
             aria-selected="false"
             data-tab="grocery"
           >
-            Бакалея
+            🛒 Бакалея
           </button>
           <button
             class="tab"
@@ -35,7 +39,7 @@
             aria-selected="false"
             data-tab="menu"
           >
-            Меню
+            📅 Меню
           </button>
         </nav>
       </div>
@@ -48,7 +52,8 @@
         role="tabpanel"
         aria-label="Заготовки"
       >
-        <section class="panel">
+        <div class="workspace">
+          <section class="panel">
           <div class="panel-head">
             <div>
               <h2>Заготовки</h2>
@@ -60,7 +65,7 @@
           <div id="components"></div>
         </section>
 
-        <section class="panel">
+        <section class="panel side-panel">
           <div class="panel-head">
             <div>
               <h2>Список покупок</h2>
@@ -79,6 +84,7 @@
             вкусу», позиции без веса — как «вес не указан».
           </p>
         </section>
+        </div>
       </section>
 
       <section
@@ -87,28 +93,35 @@
         role="tabpanel"
         aria-label="Бакалея"
       >
-        <section class="panel">
-          <div class="panel-head">
-            <div>
-              <h2>Бакалея</h2>
-              <p class="hint">
-                Базовый набор для готовки: крупы, макароны, мука, сахар, соль,
-                масла, специи и добавки.
-              </p>
+        <div class="workspace">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Бакалея</h2>
+                <p class="hint">
+                  Базовый набор для готовки: крупы, макароны, мука, сахар, соль,
+                  масла, специи и добавки.
+                </p>
+              </div>
             </div>
-          </div>
-          <div id="grocery"></div>
+            <div id="grocery"></div>
+          </section>
 
-          <div class="menu-section">
-            <h3 class="menu-section-title">🛒 Список покупок</h3>
-            <div id="grocery-list"></div>
-            <div class="week-actions">
-              <button class="ghost" id="grocery-clear" type="button">
-                Очистить список
-              </button>
+          <section class="panel side-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Список покупок</h2>
+                <p class="hint" id="grocery-hint"></p>
+              </div>
+              <div class="actions">
+                <button class="ghost" id="grocery-clear" type="button">
+                  Очистить список
+                </button>
+              </div>
             </div>
-          </div>
-        </section>
+            <div id="grocery-list"></div>
+          </section>
+        </div>
       </section>
 
       <section
@@ -117,7 +130,8 @@
         role="tabpanel"
         aria-label="Меню"
       >
-        <section class="panel">
+        <div class="workspace">
+          <section class="panel">
           <div class="panel-head">
             <div>
               <h2>Меню</h2>
@@ -318,7 +332,9 @@
               </div>
             </div>
           </div>
+        </section>
 
+        <section class="panel side-panel">
           <div class="menu-section week-section">
             <h3 class="menu-section-title">📅 Меню на Пн–Пт (5 дней)</h3>
             <p class="hint">
@@ -334,7 +350,10 @@
               </button>
             </div>
           </div>
+        </section>
+        </div>
 
+        <section class="panel">
           <div class="menu-section nutrition-section">
             <h3 class="menu-section-title">🎯 Нормы на день и КБЖУ</h3>
             <p class="hint">

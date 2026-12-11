@@ -1543,6 +1543,13 @@ function loadGroceryList() {
 function renderGroceryList() {
   const host = $("#grocery-list");
   if (!host) return;
+  const hint = $("#grocery-hint");
+  if (hint) {
+    const boughtCount = groceryList.filter((e) => e.bought).length;
+    hint.textContent = groceryList.length
+      ? "Позиций: " + groceryList.length + " · куплено: " + boughtCount
+      : "";
+  }
   if (!groceryList.length) {
     host.innerHTML =
       '<p class="grocery-list-empty">Пока ничего не добавлено — нажми «+» у продукта.</p>';
