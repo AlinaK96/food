@@ -408,8 +408,12 @@ select:focus-visible {
   gap: 4px;
   margin-left: 6px;
 }
+.plan-qty-label {
+  font-size: 11px;
+  color: var(--muted);
+}
 .plan-qty {
-  width: 64px;
+  width: 72px;
   font: inherit;
   font-size: 13px;
   border: 1px solid var(--line);

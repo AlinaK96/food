@@ -1001,11 +1001,15 @@ function handleMenuPick(type, name, amount) {
 }
 
 function planItemHTML(item, key) {
+  const label = item.unit === "г" ? "Вес:" : "Кол-во:";
   return (
     '<span class="plan-item">' +
     item.name +
     "</span>" +
     '<span class="plan-qty-wrap">' +
+    '<span class="plan-qty-label">' +
+    label +
+    "</span>" +
     '<input type="number" class="plan-qty" data-plan-qty="' +
     key +
     '" min="0.1" step="0.1" value="' +
