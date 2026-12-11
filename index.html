@@ -9,10 +9,6 @@
   <body>
     <header class="app-header">
       <div class="wrap app-header-inner">
-        <div class="app-brand">
-          <span class="app-brand-icon">🧊</span>
-          <span class="app-brand-name">Морозилка</span>
-        </div>
         <nav class="tabs" role="tablist" aria-label="Разделы">
           <button
             class="tab active"
@@ -54,36 +50,38 @@
       >
         <div class="workspace">
           <section class="panel">
-          <div class="panel-head">
-            <div>
-              <h2>Заготовки</h2>
-              <p class="hint">
-                1 порция = один замес по рецепту. Количество можно увеличить.
-              </p>
+            <div class="panel-head">
+              <div>
+                <h2>Заготовки</h2>
+                <p class="hint">
+                  1 порция = один замес по рецепту. Количество можно увеличить.
+                </p>
+              </div>
             </div>
-          </div>
-          <div id="components"></div>
-        </section>
+            <div id="components"></div>
+          </section>
 
-        <section class="panel side-panel">
-          <div class="panel-head">
-            <div>
-              <h2>Список покупок</h2>
-              <p class="hint" id="shop-hint"></p>
+          <section class="panel side-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Список покупок</h2>
+                <p class="hint" id="shop-hint"></p>
+              </div>
+              <div class="actions">
+                <button id="copy" class="ghost" type="button">
+                  Скопировать
+                </button>
+                <button id="clear" class="ghost" type="button">Очистить</button>
+              </div>
             </div>
-            <div class="actions">
-              <button id="copy" class="ghost" type="button">Скопировать</button>
-              <button id="clear" class="ghost" type="button">Очистить</button>
-            </div>
-          </div>
-          <div id="shopping"></div>
-          <p class="footnote">
-            Суммы складываются по продукту. Мука в стаканах переведена в граммы
-            приблизительно: 1 стакан ≈ 130 г, 1 ст. л. ≈ 10 г — такие значения
-            помечены «≈». Соль и сгущёнка без точного количества идут как «по
-            вкусу», позиции без веса — как «вес не указан».
-          </p>
-        </section>
+            <div id="shopping"></div>
+            <p class="footnote">
+              Суммы складываются по продукту. Мука в стаканах переведена в
+              граммы приблизительно: 1 стакан ≈ 130 г, 1 ст. л. ≈ 10 г — такие
+              значения помечены «≈». Соль и сгущёнка без точного количества идут
+              как «по вкусу», позиции без веса — как «вес не указан».
+            </p>
+          </section>
         </div>
       </section>
 
@@ -132,226 +130,233 @@
       >
         <div class="workspace">
           <section class="panel">
-          <div class="panel-head">
-            <div>
-              <h2>Меню</h2>
+            <div class="panel-head">
+              <div>
+                <h2>Меню</h2>
+                <p class="hint">
+                  Кликай по блюдам — они попадут в план справа, где можно менять
+                  вес порции.
+                </p>
+              </div>
+            </div>
+
+            <div class="menu-section">
+              <h3 class="menu-section-title">🍳 Завтрак</h3>
+              <div class="menu-items">
+                <div class="menu-item">
+                  <span class="menu-item-name">Творог с бананом</span>
+                  <span class="menu-item-amount">150–200 г + 1 банан</span>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Сырники</span>
+                  <span class="menu-item-amount">2–3 шт</span>
+                  <div class="menu-item-note">из заморозки</div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Сырки</span>
+                  <span class="menu-item-amount">1–2 шт</span>
+                  <div class="menu-item-note">из заморозки</div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Блины с творогом</span>
+                  <span class="menu-item-amount">2–3 шт</span>
+                  <div class="menu-item-note">из заморозки</div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Блины с мясом</span>
+                  <span class="menu-item-amount">2–3 шт</span>
+                  <div class="menu-item-note">из заморозки</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-section">
+              <h3 class="menu-section-title">🍎 Перекус</h3>
+              <div class="menu-items">
+                <div class="menu-item">
+                  <span class="menu-item-name">2 яйца</span>
+                  <span class="menu-item-amount">2 шт</span>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Квашеная капуста</span>
+                  <span class="menu-item-amount">100 г</span>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Салат со свёклой и сыром</span>
+                  <span class="menu-item-amount">150–200 г</span>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Лаваш с ветчиной и сыром</span>
+                  <span class="menu-item-amount">150–200 г</span>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name"
+                    >Протеиновый пудинг + Dr. Corner</span
+                  >
+                  <span class="menu-item-amount">1 шт</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-section">
+              <h3 class="menu-section-title">🍚 Гарниры (в готовом виде)</h3>
+              <div class="menu-items">
+                <div class="menu-item">
+                  <span class="menu-item-name">Рис отварной</span>
+                  <span class="menu-item-amount">150 г</span>
+                  <div class="menu-item-note">
+                    100 г в облегчённый день / 140–150 г на ужин; в сухом ~47–50
+                    г
+                  </div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Макароны</span>
+                  <span class="menu-item-amount">150 г</span>
+                  <div class="menu-item-note">
+                    100 г в облегчённый день / 140–150 г на ужин; в сухом ~50–55
+                    г
+                  </div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Гречка отварная</span>
+                  <span class="menu-item-amount">150 г</span>
+                  <div class="menu-item-note">в сухом ~50 г</div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Перловка отварная</span>
+                  <span class="menu-item-amount">170 г</span>
+                  <div class="menu-item-note">в сухом ~50–55 г</div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name"
+                    >Булгур с киноа («Националь»)</span
+                  >
+                  <span class="menu-item-amount">150 г</span>
+                  <div class="menu-item-note">в сухом ~50 г</div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name"
+                    >Картофель отварной/запечённый</span
+                  >
+                  <span class="menu-item-amount">200 г</span>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Рагу овощное</span>
+                  <span class="menu-item-amount">200–250 г</span>
+                  <div class="menu-item-note">
+                    кабачок, фасоль, перец, помидор, капуста, морковь
+                  </div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Капуста тушёная</span>
+                  <span class="menu-item-amount">250 г</span>
+                  <div class="menu-item-note">как отдельный гарнир</div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Овощной салат</span>
+                  <span class="menu-item-amount">150–200 г</span>
+                  <div class="menu-item-note">
+                    огурцы, помидоры, айсберг; строго не взвешиваем
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-section">
+              <h3 class="menu-section-title">
+                🥩 Мясные блюда и белок (на порцию)
+              </h3>
+              <div class="menu-items">
+                <div class="menu-item">
+                  <span class="menu-item-name">Куриная грудка</span>
+                  <span class="menu-item-amount">120–150 г</span>
+                  <div class="menu-item-note">
+                    варёная, запечённая, на гриле
+                  </div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name"
+                    >Куриная грудка варёно-копчёная (Волковская)</span
+                  >
+                  <span class="menu-item-amount">100–120 г</span>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Куриные котлеты</span>
+                  <span class="menu-item-amount">120 г / 130 г</span>
+                  <div class="menu-item-note">
+                    фарш грудки + кабачок + лук; 120 г на обед / 130 г перед
+                    тренировкой
+                  </div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name"
+                    >Куриные фрикадельки/тефтели на пару</span
+                  >
+                  <span class="menu-item-amount">120–150 г</span>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Свиная запеканка</span>
+                  <span class="menu-item-amount">100–120 г</span>
+                  <div class="menu-item-note">
+                    свиная лопатка + картофель + морковь, без яиц; жирное,
+                    порция меньше
+                  </div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Запеканка куриная</span>
+                  <span class="menu-item-amount">115 г</span>
+                  <div class="menu-item-note">
+                    фарш грудки + кабачок, тонким пластом; ~72 г мяса + ~43 г
+                    кабачка
+                  </div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Оладьи из печени</span>
+                  <span class="menu-item-amount">110–130 г</span>
+                  <div class="menu-item-note">
+                    куриная печень + кабачок + морковь + лук + яйца + овсяная
+                    мука
+                  </div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name">Минтай (филе)</span>
+                  <span class="menu-item-amount">120 г</span>
+                  <div class="menu-item-note">для разнообразия</div>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name"
+                    >Кальмары, фаршированные гречкой и яйцом</span
+                  >
+                  <span class="menu-item-amount">150–200 г</span>
+                </div>
+                <div class="menu-item">
+                  <span class="menu-item-name"
+                    >Куриное филе в кунжутном соусе</span
+                  >
+                  <span class="menu-item-amount">150 г</span>
+                  <div class="menu-item-note">10 г соуса на всю сковороду</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel side-panel">
+            <div class="menu-section week-section">
+              <h3 class="menu-section-title">📅 Меню на Пн–Пт (5 дней)</h3>
               <p class="hint">
-                Кликай по блюдам — они попадут в план справа, где можно менять
-                вес порции.
+                Одно меню на 5 дней — все дни одинаковые, так проще считать
+                калории. Первая пара «гарнир + белок» станет обедом, вторая —
+                ужином.
               </p>
-            </div>
-          </div>
-
-          <div class="menu-section">
-            <h3 class="menu-section-title">🍳 Завтрак</h3>
-            <div class="menu-items">
-              <div class="menu-item">
-                <span class="menu-item-name">Творог с бананом</span>
-                <span class="menu-item-amount">150–200 г + 1 банан</span>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Сырники</span>
-                <span class="menu-item-amount">2–3 шт</span>
-                <div class="menu-item-note">из заморозки</div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Сырки</span>
-                <span class="menu-item-amount">1–2 шт</span>
-                <div class="menu-item-note">из заморозки</div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Блины с творогом</span>
-                <span class="menu-item-amount">2–3 шт</span>
-                <div class="menu-item-note">из заморозки</div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Блины с мясом</span>
-                <span class="menu-item-amount">2–3 шт</span>
-                <div class="menu-item-note">из заморозки</div>
+              <p class="week-hint" id="week-hint"></p>
+              <div id="week-plan"></div>
+              <div class="week-actions">
+                <button class="ghost" id="clear-day" type="button">
+                  Очистить меню
+                </button>
               </div>
             </div>
-          </div>
-
-          <div class="menu-section">
-            <h3 class="menu-section-title">🍎 Перекус</h3>
-            <div class="menu-items">
-              <div class="menu-item">
-                <span class="menu-item-name">2 яйца</span>
-                <span class="menu-item-amount">2 шт</span>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Квашеная капуста</span>
-                <span class="menu-item-amount">100 г</span>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Салат со свёклой и сыром</span>
-                <span class="menu-item-amount">150–200 г</span>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Лаваш с ветчиной и сыром</span>
-                <span class="menu-item-amount">150–200 г</span>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name"
-                  >Протеиновый пудинг + Dr. Corner</span
-                >
-                <span class="menu-item-amount">1 шт</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="menu-section">
-            <h3 class="menu-section-title">🍚 Гарниры (в готовом виде)</h3>
-            <div class="menu-items">
-              <div class="menu-item">
-                <span class="menu-item-name">Рис отварной</span>
-                <span class="menu-item-amount">150 г</span>
-                <div class="menu-item-note">
-                  100 г в облегчённый день / 140–150 г на ужин; в сухом ~47–50 г
-                </div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Макароны</span>
-                <span class="menu-item-amount">150 г</span>
-                <div class="menu-item-note">
-                  100 г в облегчённый день / 140–150 г на ужин; в сухом ~50–55 г
-                </div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Гречка отварная</span>
-                <span class="menu-item-amount">150 г</span>
-                <div class="menu-item-note">в сухом ~50 г</div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Перловка отварная</span>
-                <span class="menu-item-amount">170 г</span>
-                <div class="menu-item-note">в сухом ~50–55 г</div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Булгур с киноа («Националь»)</span>
-                <span class="menu-item-amount">150 г</span>
-                <div class="menu-item-note">в сухом ~50 г</div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name"
-                  >Картофель отварной/запечённый</span
-                >
-                <span class="menu-item-amount">200 г</span>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Рагу овощное</span>
-                <span class="menu-item-amount">200–250 г</span>
-                <div class="menu-item-note">
-                  кабачок, фасоль, перец, помидор, капуста, морковь
-                </div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Капуста тушёная</span>
-                <span class="menu-item-amount">250 г</span>
-                <div class="menu-item-note">как отдельный гарнир</div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Овощной салат</span>
-                <span class="menu-item-amount">150–200 г</span>
-                <div class="menu-item-note">
-                  огурцы, помидоры, айсберг; строго не взвешиваем
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="menu-section">
-            <h3 class="menu-section-title">
-              🥩 Мясные блюда и белок (на порцию)
-            </h3>
-            <div class="menu-items">
-              <div class="menu-item">
-                <span class="menu-item-name">Куриная грудка</span>
-                <span class="menu-item-amount">120–150 г</span>
-                <div class="menu-item-note">варёная, запечённая, на гриле</div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name"
-                  >Куриная грудка варёно-копчёная (Волковская)</span
-                >
-                <span class="menu-item-amount">100–120 г</span>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Куриные котлеты</span>
-                <span class="menu-item-amount">120 г / 130 г</span>
-                <div class="menu-item-note">
-                  фарш грудки + кабачок + лук; 120 г на обед / 130 г перед
-                  тренировкой
-                </div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name"
-                  >Куриные фрикадельки/тефтели на пару</span
-                >
-                <span class="menu-item-amount">120–150 г</span>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Свиная запеканка</span>
-                <span class="menu-item-amount">100–120 г</span>
-                <div class="menu-item-note">
-                  свиная лопатка + картофель + морковь, без яиц; жирное, порция
-                  меньше
-                </div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Запеканка куриная</span>
-                <span class="menu-item-amount">115 г</span>
-                <div class="menu-item-note">
-                  фарш грудки + кабачок, тонким пластом; ~72 г мяса + ~43 г
-                  кабачка
-                </div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Оладьи из печени</span>
-                <span class="menu-item-amount">110–130 г</span>
-                <div class="menu-item-note">
-                  куриная печень + кабачок + морковь + лук + яйца + овсяная мука
-                </div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name">Минтай (филе)</span>
-                <span class="menu-item-amount">120 г</span>
-                <div class="menu-item-note">для разнообразия</div>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name"
-                  >Кальмары, фаршированные гречкой и яйцом</span
-                >
-                <span class="menu-item-amount">150–200 г</span>
-              </div>
-              <div class="menu-item">
-                <span class="menu-item-name"
-                  >Куриное филе в кунжутном соусе</span
-                >
-                <span class="menu-item-amount">150 г</span>
-                <div class="menu-item-note">10 г соуса на всю сковороду</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="panel side-panel">
-          <div class="menu-section week-section">
-            <h3 class="menu-section-title">📅 Меню на Пн–Пт (5 дней)</h3>
-            <p class="hint">
-              Одно меню на 5 дней — все дни одинаковые, так проще считать
-              калории. Первая пара «гарнир + белок» станет обедом, вторая —
-              ужином.
-            </p>
-            <p class="week-hint" id="week-hint"></p>
-            <div id="week-plan"></div>
-            <div class="week-actions">
-              <button class="ghost" id="clear-day" type="button">
-                Очистить меню
-              </button>
-            </div>
-          </div>
-        </section>
+          </section>
         </div>
 
         <section class="panel">
@@ -377,11 +382,7 @@
                   step="1"
               /></label>
               <label class="target-field"
-                >Жиры, г<input
-                  type="number"
-                  id="target-fat"
-                  min="0"
-                  step="1"
+                >Жиры, г<input type="number" id="target-fat" min="0" step="1"
               /></label>
               <label class="target-field"
                 >Углеводы, г<input
