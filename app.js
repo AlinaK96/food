@@ -857,7 +857,7 @@ const WEEK_KEY = "cook-week-plan-v1";
 function emptyMenu() {
   return {
     breakfast: null,
-    snack: null,
+    snack: [],
     lunch: { garnish: null, protein: null },
     dinner: { garnish: null, protein: null },
   };
@@ -880,6 +880,11 @@ function loadWeek() {
     const source = data.menu || (data.plan && data.plan.mon);
     if (!source) return;
     weekMenu = Object.assign(emptyMenu(), source);
+    weekMenu.snack = Array.isArray(source.snack)
+      ? source.snack
+      : source.snack
+        ? [source.snack]
+        : [];
     weekMenu.lunch = Object.assign(
       { garnish: null, protein: null },
       source.lunch || {},
@@ -920,8 +925,13 @@ function handleMenuPick(type, name, amount) {
     weekMenu.breakfast = { name: name, amount: amount };
     toast("Завтрак: " + name);
   } else if (type === "snack") {
-    weekMenu.snack = { name: name, amount: amount };
-    toast("Перекус: " + name);
+    if (!Array.isArray(weekMenu.snack)) weekMenu.snack = [];
+    if (!weekMenu.snack.some((s) => s.name === name)) {
+      weekMenu.snack.push({ name: name, amount: amount });
+      toast("Перекус: " + name);
+    } else {
+      toast("Уже в перекусе");
+    }
   } else if (type === "garnish") {
     pendingGarnish = { name: name, amount: amount };
     toast("Гарнир выбран — теперь белок");
@@ -965,15 +975,29 @@ function renderWeek() {
       .map((slot) => {
         let value = '<span class="week-slot-empty">—</span>';
         let remove = "";
-        if (slot.key === "breakfast" || slot.key === "snack") {
-          const item = weekMenu[slot.key];
+        if (slot.key === "breakfast") {
+          const item = weekMenu.breakfast;
           if (item) {
-            value =
-              '<span class="plan-item">' + item.name + "</span>";
+            value = '<span class="plan-item">' + item.name + "</span>";
             remove =
-              '<button class="slot-remove" data-remove="' +
-              slot.key +
-              '" type="button" aria-label="Убрать">×</button>';
+              '<button class="slot-remove" data-remove="breakfast" type="button" aria-label="Убрать">×</button>';
+          }
+        } else if (slot.key === "snack") {
+          const snacks = Array.isArray(weekMenu.snack) ? weekMenu.snack : [];
+          if (snacks.length) {
+            value =
+              '<div class="snack-plan-list">' +
+              snacks
+                .map(
+                  (snack, index) =>
+                    '<div class="snack-plan-item"><span class="plan-item">' +
+                    snack.name +
+                    '</span><button class="slot-remove" data-remove-snack="' +
+                    index +
+                    '" type="button" aria-label="Убрать">×</button></div>',
+                )
+                .join("") +
+              "</div>";
           }
         } else {
           const pair = weekMenu[slot.key];
@@ -1018,7 +1042,10 @@ function renderWeek() {
         weekMenu.breakfast && weekMenu.breakfast.name === name
       );
     if (type === "snack")
-      inPlan = !!(weekMenu.snack && weekMenu.snack.name === name);
+      inPlan = !!(
+        Array.isArray(weekMenu.snack) &&
+        weekMenu.snack.some((s) => s.name === name)
+      );
     if (type === "garnish")
       inPlan = !!(
         (weekMenu.lunch.garnish &&
@@ -1051,10 +1078,22 @@ document.addEventListener("click", (e) => {
     }
     return;
   }
+  const removeSnackBtn = e.target.closest("[data-remove-snack]");
+  if (removeSnackBtn) {
+    const index = parseInt(removeSnackBtn.dataset.removeSnack, 10);
+    if (!Number.isNaN(index) && Array.isArray(weekMenu.snack)) {
+      weekMenu.snack.splice(index, 1);
+      renderWeek();
+      saveWeek();
+      renderNutrition();
+    }
+    return;
+  }
   const removeBtn = e.target.closest("[data-remove]");
   if (removeBtn) {
     const key = removeBtn.dataset.remove;
-    if (key === "breakfast" || key === "snack") weekMenu[key] = null;
+    if (key === "breakfast") weekMenu.breakfast = null;
+    else if (key === "snack") weekMenu.snack = [];
     else weekMenu[key] = { garnish: null, protein: null };
     renderWeek();
     saveWeek();
@@ -1206,7 +1245,7 @@ const NUTRITION = {
     fiber: 2,
     veg: 30,
   },
-  "Протеиновый пудинг Dr. Corner": {
+  "Протеиновый пудинг + Dr. Corner": {
     kcal: 150,
     protein: 20,
     fat: 5,
@@ -1248,12 +1287,12 @@ const NUTRITION = {
     veg: 0,
   },
   "Картофель отварной/запечённый": {
-    kcal: 130,
-    protein: 3,
+    kcal: 170,
+    protein: 4,
     fat: 0,
-    carbs: 30,
-    fiber: 3,
-    veg: 150,
+    carbs: 40,
+    fiber: 4,
+    veg: 200,
   },
   "Рагу овощное": {
     kcal: 120,
@@ -1520,14 +1559,13 @@ function changeGroceryQty(name, delta) {
   saveGroceryList();
 }
 
-const TARGETS_KEY = "cook-nutrition-targets-v1";
+const TARGETS_KEY = "cook-nutrition-targets-v2";
 const DEFAULT_TARGETS = {
-  kcal: 2000,
+  kcal: 1700,
   protein: 120,
-  fat: 70,
-  carbs: 250,
+  fat: 50,
+  carbs: 190,
   fiber: 25,
-  veg: 400,
 };
 const targets = Object.assign({}, DEFAULT_TARGETS);
 
@@ -1558,7 +1596,9 @@ function syncTargetInputs() {
 function selectedMenuItems() {
   const items = [];
   if (weekMenu.breakfast) items.push(weekMenu.breakfast);
-  if (weekMenu.snack) items.push(weekMenu.snack);
+  if (Array.isArray(weekMenu.snack)) {
+    weekMenu.snack.forEach((snack) => items.push(snack));
+  }
   if (weekMenu.lunch.garnish) items.push(weekMenu.lunch.garnish);
   if (weekMenu.lunch.protein) items.push(weekMenu.lunch.protein);
   if (weekMenu.dinner.garnish) items.push(weekMenu.dinner.garnish);
@@ -1567,7 +1607,7 @@ function selectedMenuItems() {
 }
 
 function menuNutrition() {
-  const total = { kcal: 0, protein: 0, fat: 0, carbs: 0, fiber: 0, veg: 0 };
+  const total = { kcal: 0, protein: 0, fat: 0, carbs: 0, fiber: 0 };
   selectedMenuItems().forEach((item) => {
     const n = NUTRITION[item.name];
     if (!n) return;
@@ -1576,7 +1616,6 @@ function menuNutrition() {
     total.fat += n.fat;
     total.carbs += n.carbs;
     total.fiber += n.fiber;
-    total.veg += n.veg;
   });
   return total;
 }
@@ -1588,7 +1627,6 @@ function nutritionCard(title, data) {
     ["Жиры", data.fat, "г"],
     ["Углеводы", data.carbs, "г"],
     ["Клетчатка", data.fiber, "г"],
-    ["Овощи", data.veg, "г"],
   ];
   return (
     '<div class="nutrition-card"><h4>' +
@@ -1645,7 +1683,6 @@ function renderNutrition() {
     fat: day.fat * 5,
     carbs: day.carbs * 5,
     fiber: day.fiber * 5,
-    veg: day.veg * 5,
   };
   const kcalOk =
     day.kcal >= targets.kcal * 0.9 && day.kcal <= targets.kcal * 1.1;
@@ -1692,7 +1729,6 @@ function renderNutrition() {
     kcalText +
     "</div>" +
     balanceItem("Белок", day.protein, targets.protein, "г") +
-    balanceItem("Овощи", day.veg, targets.veg, "г") +
     balanceItem("Клетчатка", day.fiber, targets.fiber, "г") +
     "</div>";
 }
