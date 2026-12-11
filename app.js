@@ -886,6 +886,7 @@ function loadWeek() {
 function menuItemType(item) {
   const section = item.closest(".menu-section");
   if (!section) return null;
+  if (section.classList.contains("grocery-section")) return null;
   const title = section.querySelector(".menu-section-title");
   if (!title) return null;
   const text = title.textContent.toLowerCase();
@@ -1059,11 +1060,275 @@ document.addEventListener("click", (e) => {
   }
 });
 
+const GROCERY = [
+  {
+    title: "🌾 Крупы и бобовые",
+    unit: "кг",
+    items: [
+      { name: "Рис", icon: "🍚", note: "белый, бурый, круглозёрный" },
+      { name: "Гречка", icon: "🌾", note: "ядрица, продел" },
+      { name: "Булгур", icon: "🌾" },
+      { name: "Перловка", icon: "🌾" },
+      { name: "Пшено", icon: "🌾" },
+      {
+        name: "Овсяные хлопья",
+        icon: "🥣",
+        note: "геркулес, быстрого приготовления",
+      },
+      { name: "Манная крупа", icon: "🥣" },
+    ],
+  },
+  {
+    title: "🍝 Макароны и лапша",
+    unit: "уп",
+    items: [
+      { name: "Макароны", icon: "🍝", note: "спагетти, пенне, рожки, фузилли" },
+      { name: "Лапша", icon: "🍜", note: "яичная, рисовая, гречневая" },
+    ],
+  },
+  {
+    title: "🧂 Мука, сахар, соль",
+    unit: "кг",
+    items: [
+      {
+        name: "Мука пшеничная",
+        icon: "🌾",
+        note: "высший сорт, цельнозерновая",
+      },
+      { name: "Сахар", icon: "🍬", note: "белый, тростниковый" },
+      { name: "Соль", icon: "🧂", note: "поваренная, морская" },
+    ],
+  },
+  {
+    title: "🧁 Добавки для выпечки",
+    unit: "уп",
+    items: [
+      { name: "Сода", icon: "🧁" },
+      { name: "Разрыхлитель", icon: "🧁" },
+      { name: "Дрожжи", icon: "🍞", note: "сухие, прессованные" },
+      { name: "Ванилин, ванильный сахар", icon: "🍦" },
+    ],
+  },
+  {
+    title: "🫗 Масла, соусы, уксус",
+    unit: "шт",
+    items: [
+      {
+        name: "Масло растительное",
+        icon: "🫒",
+        note: "подсолнечное, оливковое",
+      },
+      { name: "Томатная паста", icon: "🍅" },
+      { name: "Уксус", icon: "🧴", note: "9%, яблочный, бальзамический" },
+    ],
+  },
+  {
+    title: "🌶️ Специи и приправы",
+    unit: "уп",
+    items: [
+      { name: "Перец", icon: "🌶️", note: "чёрный, красный, паприка" },
+      { name: "Лавровый лист", icon: "🌿" },
+      { name: "Смесь специй", icon: "🧂" },
+      { name: "Бульонные кубики или паста", icon: "🍲" },
+    ],
+  },
+  {
+    title: "🥫 Консервы и баночное",
+    unit: "шт",
+    items: [
+      { name: "Горошек зелёный", icon: "🫛" },
+      { name: "Кукуруза", icon: "🌽" },
+      { name: "Фасоль консервированная", icon: "🫘" },
+    ],
+  },
+];
+
+function renderGrocery() {
+  const host = $("#grocery");
+  if (!host) return;
+  host.innerHTML = GROCERY.map(
+    (section) =>
+      '<div class="menu-section grocery-section"><h3 class="menu-section-title">' +
+      section.title +
+      '</h3><div class="menu-items">' +
+      section.items
+        .map((item) => {
+          const entry = groceryList.find(
+            (e) => e.name === item.name && e.unit === "шт",
+          );
+          const qty = entry ? entry.qty : 0;
+          const control =
+            qty > 0
+              ? '<div class="grocery-control">' +
+                '<button class="step" data-grocery-dec="' +
+                item.name +
+                '" type="button" aria-label="Меньше">−</button>' +
+                '<span class="count">' +
+                qty +
+                "</span>" +
+                '<button class="step" data-grocery-inc="' +
+                item.name +
+                '" type="button" aria-label="Больше">+</button>' +
+                "</div>"
+              : '<div class="grocery-control">' +
+                '<button class="grocery-add" data-grocery-add="' +
+                item.name +
+                '" type="button">Добавить</button>' +
+                "</div>";
+          return (
+            '<div class="grocery-card">' +
+            '<span class="grocery-icon">' +
+            item.icon +
+            "</span>" +
+            '<div class="grocery-info"><div class="grocery-name">' +
+            item.name +
+            "</div>" +
+            (item.note
+              ? '<div class="grocery-note">' + item.note + "</div>"
+              : "") +
+            "</div>" +
+            control +
+            "</div>"
+          );
+        })
+        .join("") +
+      "</div></div>",
+  ).join("");
+}
+
+const GROCERY_LIST_KEY = "cook-grocery-list-v1";
+let groceryList = [];
+
+function formatNum(n) {
+  return String(Math.round(n * 100) / 100).replace(".", ",");
+}
+
+function saveGroceryList() {
+  try {
+    localStorage.setItem(GROCERY_LIST_KEY, JSON.stringify(groceryList));
+  } catch (e) {}
+}
+
+function loadGroceryList() {
+  try {
+    const raw = localStorage.getItem(GROCERY_LIST_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (Array.isArray(data)) {
+      groceryList = data.filter(
+        (entry) =>
+          entry &&
+          typeof entry.name === "string" &&
+          typeof entry.qty === "number" &&
+          typeof entry.unit === "string",
+      );
+    }
+  } catch (e) {}
+}
+
+function renderGroceryList() {
+  const host = $("#grocery-list");
+  if (!host) return;
+  if (!groceryList.length) {
+    host.innerHTML =
+      '<p class="grocery-list-empty">Пока ничего не добавлено — нажми «+» у продукта.</p>';
+    return;
+  }
+  host.innerHTML =
+    '<div class="grocery-list">' +
+    groceryList
+      .map(
+        (entry, index) =>
+          '<div class="grocery-list-item">' +
+          '<span class="grocery-list-icon">' +
+          entry.icon +
+          "</span>" +
+          '<span class="grocery-list-name">' +
+          entry.name +
+          "</span>" +
+          '<span class="grocery-list-qty">' +
+          formatNum(entry.qty) +
+          " " +
+          entry.unit +
+          "</span>" +
+          '<button class="slot-remove" data-remove-grocery="' +
+          index +
+          '" type="button" aria-label="Убрать">×</button>' +
+          "</div>",
+      )
+      .join("") +
+    "</div>";
+}
+
+function changeGroceryQty(name, delta) {
+  const section = GROCERY.find((s) =>
+    s.items.some((item) => item.name === name),
+  );
+  if (!section) return;
+  const item = section.items.find((i) => i.name === name);
+  if (!item) return;
+  let entry = groceryList.find(
+    (entry) => entry.name === name && entry.unit === "шт",
+  );
+  if (!entry) {
+    if (delta <= 0) return;
+    entry = { name: name, icon: item.icon, qty: 0, unit: "шт" };
+    groceryList.push(entry);
+  }
+  entry.qty += delta;
+  if (entry.qty <= 0) {
+    groceryList = groceryList.filter((e) => e !== entry);
+  }
+  renderGrocery();
+  renderGroceryList();
+  saveGroceryList();
+}
+
+document.addEventListener("click", (e) => {
+  const addBtn = e.target.closest("[data-grocery-add]");
+  if (addBtn) {
+    changeGroceryQty(addBtn.dataset.groceryAdd, 1);
+    return;
+  }
+  const incBtn = e.target.closest("[data-grocery-inc]");
+  if (incBtn) {
+    changeGroceryQty(incBtn.dataset.groceryInc, 1);
+    return;
+  }
+  const decBtn = e.target.closest("[data-grocery-dec]");
+  if (decBtn) {
+    changeGroceryQty(decBtn.dataset.groceryDec, -1);
+    return;
+  }
+  const removeBtn = e.target.closest("[data-remove-grocery]");
+  if (removeBtn) {
+    const index = parseInt(removeBtn.dataset.removeGrocery, 10);
+    if (!Number.isNaN(index)) {
+      groceryList.splice(index, 1);
+      renderGrocery();
+      renderGroceryList();
+      saveGroceryList();
+    }
+    return;
+  }
+  if (e.target.closest("#grocery-clear")) {
+    groceryList = [];
+    renderGrocery();
+    renderGroceryList();
+    saveGroceryList();
+    toast("Список покупок очищен");
+    return;
+  }
+});
+
 load();
 renderComponents();
 renderShopping();
 loadWeek();
 renderWeek();
+renderGrocery();
+loadGroceryList();
+renderGroceryList();
 
 try {
   const savedTab = localStorage.getItem(TAB_KEY);
